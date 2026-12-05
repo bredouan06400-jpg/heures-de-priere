@@ -791,4 +791,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String shareMessage(String url) {
     return 'Prayer times, Qibla and learning to pray, with no ads: $url';
   }
+
+  @override
+  String get soundAdhan => 'Adhan';
+
+  @override
+  String get alertStop => 'Stop';
+
+  @override
+  String get adhanCredit =>
+      'Adhan: recording by Atcovi (Wikimedia Commons), CC BY-SA 4.0 licence.';
+
+  @override
+  String get notificationsWebInfo =>
+      'Web version: at prayer time, the Adhan and the alert only play while the app is open on screen. When closed or in the background nothing plays: this is a browser limitation, especially on iPhone. Tap the screen once after opening to allow sound.';
+
+  @override
+  String get notificationsEnableSubtitleWeb =>
+      'Adhan and alert at each prayer time, while the app is open on screen.';
 }

@@ -319,7 +319,7 @@ void main() {
     await tester.tap(find.byTooltip('Tester la notification').last);
     await tester.pumpAndSettle();
     expect(_gateway.shown, hasLength(1));
-    expect(_gateway.shown.single.sound.id, 'beep');
+    expect(_gateway.shown.single.sound.id, 'adhan');
     await _unmount(tester);
   });
 

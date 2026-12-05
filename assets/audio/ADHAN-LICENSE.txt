@@ -1,0 +1,11 @@
+adhan.mp3 — « The Adhan - Muslim Call to Prayer - Aaqib Azeez »
+
+Auteur : Atcovi (œuvre personnelle), publié sur Wikimedia Commons.
+Source : https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3
+Licence : Creative Commons Attribution - Partage dans les mêmes conditions 4.0
+International (CC BY-SA 4.0) — https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+
+Fichier utilisé sans modification (également copié dans
+android/app/src/main/res/raw/adhan.mp3 pour les notifications Android).
+Toute version modifiée de cet enregistrement doit être diffusée sous la même
+licence, avec le même crédit.

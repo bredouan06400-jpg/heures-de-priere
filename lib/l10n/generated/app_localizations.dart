@@ -1461,6 +1461,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Heures de prière, Qibla et apprentissage de la prière, sans publicité : {url}'**
   String shareMessage(String url);
+
+  /// No description provided for @soundAdhan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adhan'**
+  String get soundAdhan;
+
+  /// No description provided for @alertStop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter'**
+  String get alertStop;
+
+  /// No description provided for @adhanCredit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adhan : enregistrement d’Atcovi (Wikimedia Commons), licence CC BY-SA 4.0.'**
+  String get adhanCredit;
+
+  /// No description provided for @notificationsWebInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version web : à l’heure de la prière, l’Adhan et l’alerte se déclenchent seulement si l’application est ouverte à l’écran. Fermée ou en arrière-plan, rien ne sonne : c’est une limite des navigateurs, en particulier sur iPhone. Touchez l’écran une fois après l’ouverture pour autoriser le son.'**
+  String get notificationsWebInfo;
+
+  /// No description provided for @notificationsEnableSubtitleWeb.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adhan et alerte à l’heure de chaque prière, quand l’application est ouverte à l’écran.'**
+  String get notificationsEnableSubtitleWeb;
 }
 
 class _AppLocalizationsDelegate

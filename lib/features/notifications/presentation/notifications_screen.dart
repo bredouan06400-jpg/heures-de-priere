@@ -11,6 +11,7 @@ import '../domain/notification_settings.dart';
 
 extension AlertSoundL10n on AlertSound {
   String label(AppLocalizations l) => switch (id) {
+    'adhan' => l.soundAdhan,
     'adhan_makkah' => l.soundAdhanMakkah,
     'adhan_madinah' => l.soundAdhanMadinah,
     'adhan_fajr' => l.soundAdhanFajr,
@@ -122,7 +123,9 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     final theme = Theme.of(context);
     final settings = ref.watch(notificationSettingsProvider);
     final ctrl = ref.read(notificationSettingsProvider.notifier);
-    final isAndroid = defaultTargetPlatform == TargetPlatform.android;
+    // Aperçu web : pas de réglages système Android (alarmes, batterie…).
+    final isAndroid =
+        !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
     final perms = _permissions;
     final hasAdhan = AlertSounds.available.any((s) => s.isAdhan);
 
@@ -134,7 +137,11 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           SwitchListTile(
             secondary: const Icon(Icons.notifications_active_outlined),
             title: Text(l.notificationsEnable),
-            subtitle: Text(l.notificationsEnableSubtitle),
+            subtitle: Text(
+              kIsWeb
+                  ? l.notificationsEnableSubtitleWeb
+                  : l.notificationsEnableSubtitle,
+            ),
             value: settings.masterEnabled,
             onChanged: _setMaster,
           ),
@@ -228,8 +235,13 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
               child: Text(
                 [
-                  l.notificationsScheduledInfo,
-                  if (!isAndroid) l.iosSoundLimit,
+                  if (kIsWeb)
+                    l.notificationsWebInfo
+                  else ...[
+                    l.notificationsScheduledInfo,
+                    if (!isAndroid) l.iosSoundLimit,
+                  ],
+                  l.adhanCredit,
                 ].join('\n'),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,

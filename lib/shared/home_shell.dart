@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -5,6 +7,8 @@ import '../features/home_widget/application/home_widget_sync.dart';
 import '../features/learn/presentation/learn_screen.dart';
 import '../features/location/application/location_controller.dart';
 import '../features/notifications/application/notification_controller.dart';
+import '../features/notifications/data/in_app_alert_gateway.dart';
+import '../features/notifications/data/notification_gateway.dart';
 import '../features/prayer_times/presentation/prayer_times_screen.dart';
 import '../features/qibla/presentation/qibla_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
@@ -22,6 +26,7 @@ class HomeShell extends ConsumerStatefulWidget {
 class _HomeShellState extends ConsumerState<HomeShell> {
   int _index = 0;
   late final AppLifecycleListener _lifecycle;
+  StreamSubscription<AlertRequest>? _alerts;
 
   @override
   void initState() {
@@ -40,6 +45,12 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       (_, input) => ref.read(notificationSyncProvider).sync(input),
       fireImmediately: true,
     );
+    // Aperçu web : les alertes sont jouées par l'application ouverte ; on les
+    // affiche en bandeau avec un bouton pour arrêter l'Adhan.
+    final gateway = ref.read(notificationGatewayProvider);
+    if (gateway is InAppAlertGateway) {
+      _alerts = gateway.fired.listen((a) => _showAlert(gateway, a));
+    }
     // Même chose pour le widget d'écran d'accueil.
     ref.listenManual(
       widgetInputProvider,
@@ -61,8 +72,34 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     await ref.read(homeWidgetSyncProvider).sync(ref.read(widgetInputProvider));
   }
 
+  /// Bandeau en haut de l'écran : nom de la prière et bouton « Arrêter ».
+  void _showAlert(InAppAlertGateway gateway, AlertRequest alert) {
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    messenger
+      ..hideCurrentMaterialBanner()
+      ..showMaterialBanner(
+        MaterialBanner(
+          leading: const Icon(Icons.notifications_active),
+          content: Text(
+            [alert.title, alert.body].join(String.fromCharCode(10)),
+          ),
+          actions: [
+            FilledButton(
+              onPressed: () {
+                gateway.stopSound();
+                messenger.hideCurrentMaterialBanner();
+              },
+              child: Text(context.l10n.alertStop),
+            ),
+          ],
+        ),
+      );
+  }
+
   @override
   void dispose() {
+    _alerts?.cancel();
     _lifecycle.dispose();
     super.dispose();
   }

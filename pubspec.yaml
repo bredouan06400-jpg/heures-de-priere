@@ -62,3 +62,4 @@ flutter:
     - assets/db/cities.db
     - assets/learn/
     - assets/fonts/
+    - assets/audio/

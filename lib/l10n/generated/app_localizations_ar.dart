@@ -783,4 +783,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String shareMessage(String url) {
     return 'أوقات الصلاة والقبلة وتعلّم الصلاة، بدون إعلانات: $url';
   }
+
+  @override
+  String get soundAdhan => 'الأذان';
+
+  @override
+  String get alertStop => 'إيقاف';
+
+  @override
+  String get adhanCredit =>
+      'الأذان: تسجيل Atcovi (ويكيميديا كومنز)، رخصة CC BY-SA 4.0.';
+
+  @override
+  String get notificationsWebInfo =>
+      'نسخة الويب: عند وقت الصلاة، يُشغَّل الأذان والتنبيه فقط إذا كان التطبيق مفتوحًا على الشاشة. عند إغلاقه أو تشغيله في الخلفية لا يُسمع شيء: هذا قيد في المتصفحات، خصوصًا على iPhone. المس الشاشة مرة بعد فتح التطبيق للسماح بالصوت.';
+
+  @override
+  String get notificationsEnableSubtitleWeb =>
+      'الأذان والتنبيه عند وقت كل صلاة، عندما يكون التطبيق مفتوحًا على الشاشة.';
 }

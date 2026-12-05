@@ -11,11 +11,12 @@ sans traceur, sans compte.** La position ne quitte jamais le téléphone.
 | 1. Localisation (GPS, pays/ville, favoris, voyage) | ✅ fait, testé |
 | 2. Heures de prière (méthodes, madhab, hautes latitudes, ajustements, calendrier, hégirien) | ✅ fait, testé |
 | 4. Qibla (boussole, déclinaison WMM, calibration, carte de secours) | ✅ fait, testé |
-| 3. Notifications (par prière, sons, rappel, tâche de fond) | ✅ fait, testé (Adhans à ajouter, voir plus bas) |
+| 3. Notifications (par prière, sons, rappel, tâche de fond) | ✅ fait, testé (Adhan CC BY-SA fourni ; iOS natif : extrait de 30 s à ajouter) |
 | Réglages, thèmes, FR/AR/EN avec RTL, accessibilité, confidentialité | ✅ fait |
 | 2. Export PDF du calendrier (FR/AR/EN, partage et impression) | ✅ fait, testé |
 | 5. Apprendre la prière (leçons, prière guidée, invocations, progression) | ✅ fait, testé (contenu à faire relire) |
 | 6. Widget d'écran d'accueil « Prochaine prière » | ✅ Android fait ; iOS : code prêt, cible à ajouter dans Xcode |
+| Aperçu web installable (GitHub Pages) : boussole, carte précise, Adhan appli ouverte, partage par QR code | ✅ fait, testé dans le navigateur (pas sur iPhone réel) |
 
 ## Architecture
 
@@ -158,11 +159,30 @@ Pour essayer l'application sans rien installer, une version web est publiée
 automatiquement sur GitHub Pages à chaque envoi sur `main`
 (`.github/workflows/web.yml` : analyse, tests, compilation, publication).
 
-Cet aperçu sert à vérifier l'interface, les horaires, le calendrier et son
-export PDF, la carte de la Qibla et « Apprendre la prière ». Les fonctions
-propres au téléphone n'existent pas dans un navigateur et y sont désactivées
-(`lib/core/platform/web_preview.dart`) : notifications et Adhan, tâches de
-fond, widget d'écran d'accueil et boussole (la Qibla s'affiche sur la carte).
+Ce qui fonctionne dans le navigateur (`lib/core/platform/web_preview.dart`) :
+
+- horaires, calendrier et export PDF, « Apprendre la prière », onglet
+  « Partager » (QR code généré sur l'appareil) ;
+- **boussole réelle** grâce aux capteurs d'orientation du navigateur
+  (`lib/features/qibla/data/browser_compass_web.dart`) : `webkitCompassHeading`
+  sur Safari (iOS, après autorisation donnée par un toucher sur « Activer la
+  boussole »), `deviceorientationabsolute` sur Chrome (Android). Sans capteur
+  (ordinateur), l'écran propose la carte au bout de 4 secondes. Le cap est
+  traité comme magnétique et corrigé de la déclinaison (WMM), comme sur mobile ;
+- **carte précise** : ligne du grand cercle depuis la position GPS exacte
+  (bouton « Ma position exacte »), zoom jusqu'au niveau 19, rotation de la
+  carte selon la boussole ;
+- **Adhan et alertes uniquement quand l'application est ouverte**
+  (`InAppAlertGateway`) : le planificateur prépare les mêmes alertes que sur
+  mobile, l'application vérifie chaque seconde si une heure est arrivée et
+  joue l'Adhan (retard toléré : 2 minutes). Safari n'autorise le son qu'après
+  un toucher : le premier toucher « déverrouille » l'audio. Une page web ne
+  peut pas sonner quand elle est fermée ou en arrière-plan (il faudrait un
+  serveur de notifications push, sans Adhan sur iPhone) : c'est indiqué dans
+  l'écran Notifications.
+
+Ne fonctionnent pas dans un navigateur : notifications programmées
+application fermée, tâches de fond et widget d'écran d'accueil.
 
 La base des villes est ouverte avec SQLite compilé en WebAssembly
 (`web/sqlite3.wasm` et `web/sqflite_sw.js`, générés par
@@ -258,10 +278,19 @@ l'application recopie la nouvelle base. Licence GeoNames : CC BY 4.0
 
 ## Ajouter un Adhan
 
-Aucun enregistrement d'Adhan n'est fourni avec le code source : ils sont
-protégés par le droit d'auteur. L'application utilise en attendant un carillon
-libre de droits généré par `tool/generate_beep.py`. Pour ajouter un Adhan dont
-vous avez les droits (licence libre ou autorisation du muezzin) :
+Un Adhan sous licence libre est fourni et sert de son par défaut :
+« The Adhan - Muslim Call to Prayer - Aaqib Azeez », enregistrement d'Atcovi
+(Wikimedia Commons, **CC BY-SA 4.0**, voir `assets/audio/ADHAN-LICENSE.txt`).
+Il est copié dans `assets/audio/adhan.mp3` (version web) et
+`android/app/src/main/res/raw/adhan.mp3` (notifications Android). Le crédit est
+affiché dans l'écran Notifications. **iOS natif** : un son de notification est
+limité à 30 secondes et doit être en WAV, CAF ou AIFF ; ajouter un extrait de
+30 s nommé `adhan.wav` dans `ios/Runner/` (étape 3 ci-dessous), sinon iOS joue
+son son par défaut. Le carillon `beep` (`tool/generate_beep.py`) reste
+disponible.
+
+Pour ajouter un autre Adhan dont vous avez les droits (licence libre ou
+autorisation du muezzin) :
 
 1. Préparer un fichier **WAV** par son, nommé comme dans
    `lib/features/notifications/domain/notification_settings.dart`

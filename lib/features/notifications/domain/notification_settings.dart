@@ -5,8 +5,8 @@ import '../../prayer_times/domain/prayer_settings.dart';
 
 /// Un son de notification.
 ///
-/// Les Adhans ne sont pas fournis avec le code source (enregistrements
-/// protégés par le droit d'auteur) : voir le README, « Ajouter un Adhan ».
+/// Un Adhan sous licence libre est fourni ([AlertSounds.adhan]) ; pour en
+/// ajouter d'autres, voir le README, « Ajouter un Adhan ».
 /// Un son n'est proposé à l'utilisateur que si [bundled] est vrai.
 class AlertSound {
   const AlertSound({
@@ -40,7 +40,18 @@ abstract final class AlertSounds {
   /// Notification affichée sans son.
   static const silent = AlertSound(id: 'silent', fileBase: null, bundled: true);
 
-  /// Adhans : passer `bundled` à true après avoir ajouté les fichiers.
+  /// Adhan fourni avec l'application : enregistrement d'Atcovi, Wikimedia
+  /// Commons, licence CC BY-SA 4.0 (voir assets/audio/ADHAN-LICENSE.txt).
+  /// Android : res/raw/adhan.mp3 ; web : assets/audio/adhan.mp3. iOS natif :
+  /// ajouter une version de 30 s au plus nommée adhan.wav (README).
+  static const adhan = AlertSound(
+    id: 'adhan',
+    fileBase: 'adhan',
+    bundled: true,
+    isAdhan: true,
+  );
+
+  /// Autres Adhans : passer `bundled` à true après avoir ajouté les fichiers.
   static const adhanMakkah = AlertSound(
     id: 'adhan_makkah',
     fileBase: 'adhan_makkah',
@@ -61,6 +72,7 @@ abstract final class AlertSounds {
   );
 
   static const all = [
+    adhan,
     adhanMakkah,
     adhanMadinah,
     adhanFajr,

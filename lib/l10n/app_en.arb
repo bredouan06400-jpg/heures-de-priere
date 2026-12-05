@@ -226,5 +226,10 @@
   "shareCopied": "Link copied",
   "shareButton": "Share link",
   "shareInstallHint": "To install it: on iPhone, Safari › Share › Add to Home Screen; on Android, Chrome › ⋮ › Install app.",
-  "shareMessage": "Prayer times, Qibla and learning to pray, with no ads: {url}"
+  "shareMessage": "Prayer times, Qibla and learning to pray, with no ads: {url}",
+  "soundAdhan": "Adhan",
+  "alertStop": "Stop",
+  "adhanCredit": "Adhan: recording by Atcovi (Wikimedia Commons), CC BY-SA 4.0 licence.",
+  "notificationsWebInfo": "Web version: at prayer time, the Adhan and the alert only play while the app is open on screen. When closed or in the background nothing plays: this is a browser limitation, especially on iPhone. Tap the screen once after opening to allow sound.",
+  "notificationsEnableSubtitleWeb": "Adhan and alert at each prayer time, while the app is open on screen."
 }
