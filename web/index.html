@@ -1,58 +1,61 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
+  <!-- Remplacé par la valeur de --base-href lors de « flutter build web ». -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Heures de prière, Qibla et apprentissage de la prière. Calculs sur l'appareil, sans publicité ni traceur.">
+  <meta name="theme-color" content="#14553A">
 
-  <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
-
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
-  -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
-
-  <!-- iOS meta tags & icons -->
+  <!-- Installation sur l'écran d'accueil (Android et iOS). -->
   <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="heures_de_priere">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
+  <meta name="apple-mobile-web-app-title" content="Prière">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>heures_de_priere</title>
   <link rel="manifest" href="manifest.json">
+
+  <title>Heures de prière</title>
+  <style>body { background: #101814; }</style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
   <script src="flutter_bootstrap.js" async></script>
+  <script>
+    // Cache hors ligne (offline_sw.js) : l'application s'ouvre et calcule les
+    // horaires du jour même sans connexion.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('offline_sw.js');
+        // Au premier lancement, les fichiers déjà chargés l'ont été avant
+        // l'activation du cache : on les y copie une fois l'application
+        // démarrée, pour qu'elle s'ouvre hors ligne dès le lancement suivant.
+        navigator.serviceWorker.ready.then(function () {
+          setTimeout(cacheLoadedFiles, 15000);
+        });
+      });
+    }
+    async function cacheLoadedFiles() {
+      const cache = await caches.open('heures-de-priere-v1');
+      const urls = new Set(['./', 'manifest.json', 'icons/Icon-192.png']);
+      for (const e of performance.getEntriesByType('resource')) {
+        const u = new URL(e.name);
+        if (u.origin === location.origin ||
+            u.hostname === 'www.gstatic.com' ||
+            u.hostname === 'fonts.gstatic.com') {
+          urls.add(e.name);
+        }
+      }
+      for (const url of urls) {
+        try {
+          if (!(await cache.match(url))) await cache.add(url);
+        } catch (e) {
+          // Fichier momentanément indisponible : il sera mis en cache plus tard.
+        }
+      }
+    }
+  </script>
 </body>
 </html>

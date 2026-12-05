@@ -169,6 +169,14 @@ La base des villes est ouverte avec SQLite compilé en WebAssembly
 `dart run sqflite_common_ffi_web:setup`). Au premier lancement, le navigateur
 télécharge la base (environ 7 Mo), puis la garde en mémoire.
 
+L'aperçu s'installe sur l'écran d'accueil (« Ajouter à l'écran d'accueil » ou
+« Installer l'application » dans le navigateur) grâce à `web/manifest.json`.
+Le cache `web/offline_sw.js` lui permet ensuite de s'ouvrir hors connexion
+(réseau d'abord pour recevoir les nouvelles versions, cache en secours). Les
+horaires ne sont pas téléchargés : ils sont calculés sur l'appareil pour la
+date du jour, à chaque ouverture et au passage de minuit. Les icônes
+(croissant et étoile dorés sur fond vert) sont dans `web/icons/`.
+
 Essai local :
 
 ```bash
