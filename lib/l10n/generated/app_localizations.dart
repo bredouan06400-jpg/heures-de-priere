@@ -1347,6 +1347,120 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ouvrez l\'application pour mettre à jour les horaires.'**
   String get widgetStale;
+
+  /// No description provided for @compassEnable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer la boussole'**
+  String get compassEnable;
+
+  /// No description provided for @compassPermissionInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour utiliser la boussole, autorisez l’accès aux capteurs de mouvement et d’orientation du téléphone.'**
+  String get compassPermissionInfo;
+
+  /// No description provided for @compassPermissionDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’accès aux capteurs a été refusé. Fermez puis rouvrez l’application et acceptez la demande, ou utilisez la carte.'**
+  String get compassPermissionDenied;
+
+  /// No description provided for @compassHeadingLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone'**
+  String get compassHeadingLabel;
+
+  /// No description provided for @compassQiblaLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qibla'**
+  String get compassQiblaLabel;
+
+  /// No description provided for @compassDeltaLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écart'**
+  String get compassDeltaLabel;
+
+  /// No description provided for @compassPoints.
+  ///
+  /// In fr, this message translates to:
+  /// **'N,NE,E,SE,S,SO,O,NO'**
+  String get compassPoints;
+
+  /// No description provided for @mapFollowCompass.
+  ///
+  /// In fr, this message translates to:
+  /// **'Orienter la carte avec la boussole'**
+  String get mapFollowCompass;
+
+  /// No description provided for @mapPrecisePosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma position exacte'**
+  String get mapPrecisePosition;
+
+  /// No description provided for @mapFromGps.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ligne tracée depuis votre position GPS exacte.'**
+  String get mapFromGps;
+
+  /// No description provided for @mapFromCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ligne tracée depuis le centre de {city}. Touchez « Ma position exacte » pour plus de précision.'**
+  String mapFromCity(String city);
+
+  /// No description provided for @navShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager'**
+  String get navShare;
+
+  /// No description provided for @shareTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager l’application'**
+  String get shareTitle;
+
+  /// No description provided for @shareSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faites scanner ce code avec l’appareil photo d’un téléphone pour ouvrir l’application.'**
+  String get shareSubtitle;
+
+  /// No description provided for @shareCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier le lien'**
+  String get shareCopy;
+
+  /// No description provided for @shareCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien copié'**
+  String get shareCopied;
+
+  /// No description provided for @shareButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager le lien'**
+  String get shareButton;
+
+  /// No description provided for @shareInstallHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour l’installer : sur iPhone, Safari › Partager › Sur l’écran d’accueil ; sur Android, Chrome › ⋮ › Installer l’application.'**
+  String get shareInstallHint;
+
+  /// No description provided for @shareMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures de prière, Qibla et apprentissage de la prière, sans publicité : {url}'**
+  String shareMessage(String url);
 }
 
 class _AppLocalizationsDelegate

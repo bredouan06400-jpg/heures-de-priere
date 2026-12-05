@@ -140,6 +140,19 @@ class _DialPainter extends CustomPainter {
       );
     }
 
+    // Graduations chiffrées tous les 30° (entre les points cardinaux).
+    for (var deg = 30; deg < 360; deg += 30) {
+      if (deg % 90 == 0) continue;
+      final a = degToRad(deg.toDouble());
+      final pos = Offset(math.sin(a) * (r - 30), -math.cos(a) * (r - 30));
+      _drawText(
+        canvas,
+        '$deg',
+        pos,
+        TextStyle(color: muted, fontSize: r * 0.075),
+      );
+    }
+
     // Kaaba sur le cadran, à l'angle de la Qibla, reliée au centre.
     final qa = degToRad(qiblaBearing);
     final kaabaPos = Offset(math.sin(qa) * (r - 4), -math.cos(qa) * (r - 4));

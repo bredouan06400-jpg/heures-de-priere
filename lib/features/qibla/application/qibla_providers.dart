@@ -1,7 +1,10 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../shared/utils/geo_math.dart';
 import '../../location/application/location_controller.dart';
+import '../data/browser_compass_stub.dart'
+    if (dart.library.js_interop) '../data/browser_compass_web.dart';
 import '../data/heading_service.dart';
 import '../domain/compass_math.dart';
 import '../domain/qibla_calculator.dart';
@@ -78,3 +81,34 @@ final compassStateProvider = StreamProvider.autoDispose<CompassState>(
     });
   },
 );
+
+/// Autorisation d'accès aux capteurs d'orientation (aperçu web sur Safari
+/// iOS uniquement ; partout ailleurs, aucune autorisation n'est nécessaire).
+enum CompassPermission { notNeeded, required, granted, denied }
+
+class CompassPermissionController extends Notifier<CompassPermission> {
+  @override
+  CompassPermission build() => kIsWeb && compassNeedsPermission()
+      ? CompassPermission.required
+      : CompassPermission.notNeeded;
+
+  /// À appeler directement depuis le toucher d'un bouton : Safari n'affiche
+  /// sa demande qu'à la suite d'un geste de l'utilisateur.
+  Future<void> request() async {
+    final result = await requestCompassPermission();
+    state = result == 'granted'
+        ? CompassPermission.granted
+        : CompassPermission.denied;
+  }
+}
+
+final compassPermissionProvider =
+    NotifierProvider<CompassPermissionController, CompassPermission>(
+      CompassPermissionController.new,
+    );
+
+/// Vrai quand la boussole peut être écoutée.
+extension CompassPermissionX on CompassPermission {
+  bool get allowsReading =>
+      this == CompassPermission.notNeeded || this == CompassPermission.granted;
+}

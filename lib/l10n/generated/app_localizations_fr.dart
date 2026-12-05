@@ -726,4 +726,69 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get widgetStale =>
       'Ouvrez l\'application pour mettre à jour les horaires.';
+
+  @override
+  String get compassEnable => 'Activer la boussole';
+
+  @override
+  String get compassPermissionInfo =>
+      'Pour utiliser la boussole, autorisez l’accès aux capteurs de mouvement et d’orientation du téléphone.';
+
+  @override
+  String get compassPermissionDenied =>
+      'L’accès aux capteurs a été refusé. Fermez puis rouvrez l’application et acceptez la demande, ou utilisez la carte.';
+
+  @override
+  String get compassHeadingLabel => 'Téléphone';
+
+  @override
+  String get compassQiblaLabel => 'Qibla';
+
+  @override
+  String get compassDeltaLabel => 'Écart';
+
+  @override
+  String get compassPoints => 'N,NE,E,SE,S,SO,O,NO';
+
+  @override
+  String get mapFollowCompass => 'Orienter la carte avec la boussole';
+
+  @override
+  String get mapPrecisePosition => 'Ma position exacte';
+
+  @override
+  String get mapFromGps => 'Ligne tracée depuis votre position GPS exacte.';
+
+  @override
+  String mapFromCity(String city) {
+    return 'Ligne tracée depuis le centre de $city. Touchez « Ma position exacte » pour plus de précision.';
+  }
+
+  @override
+  String get navShare => 'Partager';
+
+  @override
+  String get shareTitle => 'Partager l’application';
+
+  @override
+  String get shareSubtitle =>
+      'Faites scanner ce code avec l’appareil photo d’un téléphone pour ouvrir l’application.';
+
+  @override
+  String get shareCopy => 'Copier le lien';
+
+  @override
+  String get shareCopied => 'Lien copié';
+
+  @override
+  String get shareButton => 'Partager le lien';
+
+  @override
+  String get shareInstallHint =>
+      'Pour l’installer : sur iPhone, Safari › Partager › Sur l’écran d’accueil ; sur Android, Chrome › ⋮ › Installer l’application.';
+
+  @override
+  String shareMessage(String url) {
+    return 'Heures de prière, Qibla et apprentissage de la prière, sans publicité : $url';
+  }
 }

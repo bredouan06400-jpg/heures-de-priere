@@ -92,6 +92,15 @@ class _LiveCompass extends ConsumerWidget {
       }
     });
 
+    // Aperçu web sur Safari : l'accès aux capteurs doit d'abord être autorisé.
+    final permission = ref.watch(compassPermissionProvider);
+    if (!permission.allowsReading) {
+      return _PermissionNeeded(
+        denied: permission == CompassPermission.denied,
+        onOpenMap: onOpenMap,
+      );
+    }
+
     final async = ref.watch(compassStateProvider);
     return async.when(
       loading: () => const SizedBox(
@@ -127,6 +136,9 @@ class _LiveCompass extends ConsumerWidget {
                   ),
                 ),
               ),
+            // Lecture en degrés : cap du téléphone, Qibla et écart.
+            _DegreesReadout(state: s),
+            const SizedBox(height: 8),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 360),
               child: CompassDial(
@@ -188,6 +200,127 @@ class _LiveCompass extends ConsumerWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// Trois valeurs en degrés : où pointe le téléphone, où est la Qibla, et de
+/// combien tourner (flèche dans le sens de la rotation).
+class _DegreesReadout extends StatelessWidget {
+  const _DegreesReadout({required this.state});
+
+  final CompassState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final lang = context.languageCode;
+    final theme = Theme.of(context);
+    final points = l.compassPoints.split(',');
+    String deg(double v) => '${Formats.number(v, lang)}°';
+    final delta = state.delta;
+    final arrow = state.aligned ? '✓' : (delta > 0 ? '→' : '←');
+
+    Widget tile(String label, String value, String detail, {Color? color}) =>
+        Expanded(
+          child: Card(
+            margin: const EdgeInsets.symmetric(horizontal: 4),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+              child: Column(
+                children: [
+                  Text(label, style: theme.textTheme.labelMedium),
+                  const SizedBox(height: 2),
+                  Text(
+                    value,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: color,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                  Text(
+                    detail,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+
+    return Row(
+      children: [
+        tile(
+          l.compassHeadingLabel,
+          deg(state.trueHeading),
+          compassPointName(state.trueHeading, points),
+        ),
+        tile(
+          l.compassQiblaLabel,
+          deg(state.qiblaBearing),
+          compassPointName(state.qiblaBearing, points),
+          color: AppColors.gold,
+        ),
+        tile(
+          l.compassDeltaLabel,
+          deg(delta.abs()),
+          arrow,
+          color: state.aligned ? AppColors.aligned : null,
+        ),
+      ],
+    );
+  }
+}
+
+/// Nom du point cardinal le plus proche parmi 8 (N, NE, E…).
+String compassPointName(double degrees, List<String> points) =>
+    points[((degrees % 360 + 360) % 360 / 45).round() % 8];
+
+/// Aperçu web sur Safari : bouton qui déclenche la demande d'accès aux
+/// capteurs (elle ne peut s'afficher qu'à la suite d'un toucher).
+class _PermissionNeeded extends ConsumerWidget {
+  const _PermissionNeeded({required this.denied, required this.onOpenMap});
+
+  final bool denied;
+  final VoidCallback onOpenMap;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 8),
+      child: Column(
+        children: [
+          Icon(
+            denied ? Icons.explore_off_outlined : Icons.explore_outlined,
+            size: 64,
+          ),
+          const SizedBox(height: 16),
+          Text(
+            denied ? l.compassPermissionDenied : l.compassPermissionInfo,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 16),
+          if (!denied)
+            FilledButton.icon(
+              // Appel direct (sans attente) : Safari exige un geste.
+              onPressed: () =>
+                  ref.read(compassPermissionProvider.notifier).request(),
+              icon: const Icon(Icons.explore),
+              label: Text(l.compassEnable),
+            ),
+          TextButton.icon(
+            onPressed: onOpenMap,
+            icon: const Icon(Icons.map_outlined),
+            label: Text(l.openQiblaMap),
+          ),
+        ],
+      ),
     );
   }
 }

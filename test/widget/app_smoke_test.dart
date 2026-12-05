@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:heures_de_priere/app.dart';
+import 'package:heures_de_priere/core/app_links.dart';
 import 'package:heures_de_priere/core/storage/key_value_store.dart';
 import 'package:heures_de_priere/features/home_widget/application/home_widget_sync.dart';
 import 'package:heures_de_priere/features/learn/application/learn_providers.dart';
@@ -16,6 +17,7 @@ import 'package:heures_de_priere/features/qibla/data/heading_service.dart';
 import 'package:heures_de_priere/features/qibla/domain/compass_math.dart';
 import 'package:heures_de_priere/features/settings/application/app_settings_controller.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 
 import '../helpers/fake_home_widget.dart';
@@ -201,6 +203,16 @@ void main() {
     expect(find.text('Calibrer la boussole'), findsOneWidget);
 
     await heading.controller.close();
+    await _unmount(tester);
+  });
+
+  testWidgets("Partager : QR code et lien de l'application", (tester) async {
+    await _pumpApp(tester, language: 'fr');
+    await tester.tap(find.text('Partager'));
+    await tester.pumpAndSettle();
+    expect(find.byType(QrImageView), findsOneWidget);
+    expect(find.text(webAppUrl), findsOneWidget);
+    expect(find.text('Copier le lien'), findsOneWidget);
     await _unmount(tester);
   });
 

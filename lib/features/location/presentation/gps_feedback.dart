@@ -20,8 +20,17 @@ Future<bool> locateWithFeedback(BuildContext context, WidgetRef ref) async {
   }
   if (result is GpsSuccess) return true;
   if (!context.mounted) return false;
+  await showGpsFailure(context, ref, (result as GpsFailure).reason);
+  return false;
+}
+
+/// Explique un échec de localisation, avec un accès aux réglages si utile.
+Future<void> showGpsFailure(
+  BuildContext context,
+  WidgetRef ref,
+  GpsFailureReason reason,
+) async {
   final l = context.l10n;
-  final reason = (result as GpsFailure).reason;
   final message = switch (reason) {
     GpsFailureReason.serviceDisabled => l.gpsServiceDisabled,
     GpsFailureReason.denied ||
@@ -60,5 +69,4 @@ Future<bool> locateWithFeedback(BuildContext context, WidgetRef ref) async {
       ],
     ),
   );
-  return false;
 }

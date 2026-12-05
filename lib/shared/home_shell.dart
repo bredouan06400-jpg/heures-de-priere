@@ -8,9 +8,10 @@ import '../features/notifications/application/notification_controller.dart';
 import '../features/prayer_times/presentation/prayer_times_screen.dart';
 import '../features/qibla/presentation/qibla_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
+import '../features/share/presentation/share_screen.dart';
 import 'l10n_extensions.dart';
 
-/// Navigation par onglets : Horaires | Qibla | Apprendre | Réglages.
+/// Navigation par onglets : Horaires | Qibla | Apprendre | Partager | Réglages.
 class HomeShell extends ConsumerStatefulWidget {
   const HomeShell({super.key});
 
@@ -77,6 +78,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           // La boussole n'écoute le capteur que lorsque l'onglet est visible.
           QiblaScreen(active: _index == 1),
           const LearnScreen(),
+          const ShareScreen(),
           const SettingsScreen(),
         ],
       ),
@@ -98,6 +100,11 @@ class _HomeShellState extends ConsumerState<HomeShell> {
             icon: const Icon(Icons.menu_book_outlined),
             selectedIcon: const Icon(Icons.menu_book),
             label: l.navLearn,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.qr_code_2_outlined),
+            selectedIcon: const Icon(Icons.qr_code_2),
+            label: l.navShare,
           ),
           NavigationDestination(
             icon: const Icon(Icons.settings_outlined),

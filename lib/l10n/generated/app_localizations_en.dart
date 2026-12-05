@@ -726,4 +726,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widgetStale => 'Open the app to update the times.';
+
+  @override
+  String get compassEnable => 'Turn on the compass';
+
+  @override
+  String get compassPermissionInfo =>
+      'To use the compass, allow access to the phone’s motion and orientation sensors.';
+
+  @override
+  String get compassPermissionDenied =>
+      'Sensor access was denied. Close and reopen the app and accept the request, or use the map.';
+
+  @override
+  String get compassHeadingLabel => 'Phone';
+
+  @override
+  String get compassQiblaLabel => 'Qibla';
+
+  @override
+  String get compassDeltaLabel => 'Offset';
+
+  @override
+  String get compassPoints => 'N,NE,E,SE,S,SW,W,NW';
+
+  @override
+  String get mapFollowCompass => 'Rotate the map with the compass';
+
+  @override
+  String get mapPrecisePosition => 'My exact position';
+
+  @override
+  String get mapFromGps => 'Line drawn from your exact GPS position.';
+
+  @override
+  String mapFromCity(String city) {
+    return 'Line drawn from the centre of $city. Tap “My exact position” for more precision.';
+  }
+
+  @override
+  String get navShare => 'Share';
+
+  @override
+  String get shareTitle => 'Share the app';
+
+  @override
+  String get shareSubtitle =>
+      'Scan this code with a phone camera to open the app.';
+
+  @override
+  String get shareCopy => 'Copy link';
+
+  @override
+  String get shareCopied => 'Link copied';
+
+  @override
+  String get shareButton => 'Share link';
+
+  @override
+  String get shareInstallHint =>
+      'To install it: on iPhone, Safari › Share › Add to Home Screen; on Android, Chrome › ⋮ › Install app.';
+
+  @override
+  String shareMessage(String url) {
+    return 'Prayer times, Qibla and learning to pray, with no ads: $url';
+  }
 }

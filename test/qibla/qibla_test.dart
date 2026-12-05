@@ -2,9 +2,20 @@ import 'package:adhan/adhan.dart' as adhan;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:heures_de_priere/features/qibla/domain/compass_math.dart';
 import 'package:heures_de_priere/features/qibla/domain/qibla_calculator.dart';
+import 'package:heures_de_priere/features/qibla/presentation/qibla_screen.dart';
 import 'package:heures_de_priere/shared/utils/geo_math.dart';
 
 void main() {
+  test('Point cardinal le plus proche (8 directions)', () {
+    const points = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
+    expect(compassPointName(0, points), 'N');
+    expect(compassPointName(22, points), 'N');
+    expect(compassPointName(23, points), 'NE');
+    expect(compassPointName(119, points), 'SE');
+    expect(compassPointName(350, points), 'N');
+    expect(compassPointName(-90, points), 'O');
+  });
+
   group('Direction de la Qibla (grand cercle)', () {
     // Valeurs publiées par le projet Adhan (tests de référence).
     const cases = <String, List<double>>{

@@ -4,14 +4,17 @@ import '../../features/notifications/application/background_tasks.dart';
 import '../../features/notifications/application/notification_controller.dart';
 import '../../features/notifications/application/notification_job.dart';
 import '../../features/notifications/data/notification_gateway.dart';
+import '../../features/qibla/data/browser_compass_stub.dart'
+    if (dart.library.js_interop) '../../features/qibla/data/browser_compass_web.dart';
 import '../../features/qibla/data/heading_service.dart';
 
 /// Aperçu dans un navigateur (version web publiée sur GitHub Pages).
 ///
 /// Les fonctions propres au téléphone (notifications programmées, tâches de
-/// fond, widget d'écran d'accueil, boussole) n'existent pas dans un
+/// fond, widget d’écran d’accueil) n’existent pas dans un
 /// navigateur : elles sont remplacées par des versions sans effet. Les
-/// horaires, le calendrier, l'export PDF, la carte de la Qibla et
+/// horaires, le calendrier, l'export PDF, la boussole et la carte de la
+/// Qibla (capteurs d’orientation du navigateur) et
 /// « Apprendre la prière » fonctionnent normalement.
 final webPreviewOverrides = [
   notificationGatewayProvider.overrideWithValue(
@@ -21,7 +24,7 @@ final webPreviewOverrides = [
     const _WebBackgroundRescheduler(),
   ),
   homeWidgetGatewayProvider.overrideWithValue(const _WebHomeWidgetGateway()),
-  headingSourceProvider.overrideWithValue(const _NoCompassHeadingSource()),
+  headingSourceProvider.overrideWithValue(const _BrowserHeadingSource()),
 ];
 
 class _WebNotificationGateway implements NotificationGateway {
@@ -72,11 +75,10 @@ class _WebHomeWidgetGateway implements HomeWidgetGateway {
   Future<void> clear() async {}
 }
 
-/// Pas de boussole : l'écran Qibla propose directement la carte.
-class _NoCompassHeadingSource implements HeadingSource {
-  const _NoCompassHeadingSource();
+/// Boussole du navigateur (capteurs d’orientation du téléphone).
+class _BrowserHeadingSource implements HeadingSource {
+  const _BrowserHeadingSource();
 
   @override
-  Stream<CompassReading> readings() =>
-      Stream.error(const CompassUnavailableException());
+  Stream<CompassReading> readings() => browserHeadings();
 }

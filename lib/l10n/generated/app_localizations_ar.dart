@@ -718,4 +718,69 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get widgetStale => 'افتح التطبيق لتحديث المواقيت.';
+
+  @override
+  String get compassEnable => 'تفعيل البوصلة';
+
+  @override
+  String get compassPermissionInfo =>
+      'لاستخدام البوصلة، اسمح بالوصول إلى مستشعرات الحركة والاتجاه في الهاتف.';
+
+  @override
+  String get compassPermissionDenied =>
+      'تم رفض الوصول إلى المستشعرات. أغلق التطبيق وأعد فتحه واقبل الطلب، أو استخدم الخريطة.';
+
+  @override
+  String get compassHeadingLabel => 'الهاتف';
+
+  @override
+  String get compassQiblaLabel => 'القبلة';
+
+  @override
+  String get compassDeltaLabel => 'الفرق';
+
+  @override
+  String get compassPoints =>
+      'شمال,شمال شرق,شرق,جنوب شرق,جنوب,جنوب غرب,غرب,شمال غرب';
+
+  @override
+  String get mapFollowCompass => 'تدوير الخريطة مع البوصلة';
+
+  @override
+  String get mapPrecisePosition => 'موقعي الدقيق';
+
+  @override
+  String get mapFromGps => 'الخط مرسوم من موقعك الدقيق عبر GPS.';
+
+  @override
+  String mapFromCity(String city) {
+    return 'الخط مرسوم من وسط $city. اضغط «موقعي الدقيق» لدقة أكبر.';
+  }
+
+  @override
+  String get navShare => 'مشاركة';
+
+  @override
+  String get shareTitle => 'مشاركة التطبيق';
+
+  @override
+  String get shareSubtitle => 'امسح هذا الرمز بكاميرا الهاتف لفتح التطبيق.';
+
+  @override
+  String get shareCopy => 'نسخ الرابط';
+
+  @override
+  String get shareCopied => 'تم نسخ الرابط';
+
+  @override
+  String get shareButton => 'مشاركة الرابط';
+
+  @override
+  String get shareInstallHint =>
+      'للتثبيت: على iPhone، Safari › مشاركة › إضافة إلى الشاشة الرئيسية؛ على Android، Chrome › ⋮ › تثبيت التطبيق.';
+
+  @override
+  String shareMessage(String url) {
+    return 'أوقات الصلاة والقبلة وتعلّم الصلاة، بدون إعلانات: $url';
+  }
 }
