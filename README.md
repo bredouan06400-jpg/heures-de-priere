@@ -177,6 +177,10 @@ horaires ne sont pas téléchargés : ils sont calculés sur l'appareil pour la
 date du jour, à chaque ouverture et au passage de minuit. Les icônes
 (croissant et étoile dorés sur fond vert) sont dans `web/icons/`.
 
+La page `installer.html` (https://bredouan06400-jpg.github.io/heures-de-priere/installer.html)
+affiche le QR code de l'application (`web/qr.svg`) et la marche à suivre :
+l'ouvrir sur un ordinateur et la scanner avec le téléphone.
+
 Essai local :
 
 ```bash
