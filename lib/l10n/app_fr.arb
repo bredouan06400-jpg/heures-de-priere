@@ -16,6 +16,7 @@
   "gpsDeniedForever": "La localisation est bloquée pour cette application. Vous pouvez l'autoriser dans les réglages du téléphone.",
   "gpsTimeout": "Impossible d'obtenir la position. Réessayez à l'extérieur ou près d'une fenêtre.",
   "gpsError": "Une erreur est survenue pendant la localisation.",
+  "gpsDeniedBrowser": "Le navigateur n’a pas accès à votre position. Sur iPhone : Réglages › Confidentialité et sécurité › Service de localisation › Sites web Safari › « Lorsque l’app est active ». Sur Android : autorisez la position pour ce site dans Chrome. Vous pouvez aussi choisir votre ville manuellement.",
   "openSettings": "Ouvrir les réglages",
   "retry": "Réessayer",
   "chooseCountry": "Choisir un pays",

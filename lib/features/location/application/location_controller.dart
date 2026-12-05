@@ -116,7 +116,8 @@ class LocationController extends Notifier<LocationState> {
         result.latitude,
         result.longitude,
       );
-      if (place != null) await select(place);
+      if (place == null) return const GpsFailure(GpsFailureReason.error);
+      await select(place);
     }
     return result;
   }

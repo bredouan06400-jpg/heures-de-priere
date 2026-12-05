@@ -62,6 +62,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gpsError => 'حدث خطأ أثناء تحديد الموقع.';
 
   @override
+  String get gpsDeniedBrowser =>
+      'لا يمكن للمتصفح الوصول إلى موقعك. على iPhone: الإعدادات › الخصوصية والأمن › خدمات الموقع › مواقع Safari › «أثناء استخدام التطبيق». على Android: اسمح بالموقع لهذا الموقع في Chrome. يمكنك أيضًا اختيار مدينتك يدويًا.';
+
+  @override
   String get openSettings => 'فتح الإعدادات';
 
   @override

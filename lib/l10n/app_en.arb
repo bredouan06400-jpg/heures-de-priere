@@ -16,6 +16,7 @@
   "gpsDeniedForever": "Location is blocked for this app. You can allow it in the phone settings.",
   "gpsTimeout": "Could not get your position. Try again outdoors or near a window.",
   "gpsError": "An error occurred while locating.",
+  "gpsDeniedBrowser": "The browser cannot access your location. On iPhone: Settings › Privacy & Security › Location Services › Safari Websites › “While Using the App”. On Android: allow location for this site in Chrome. You can also choose your city manually.",
   "openSettings": "Open settings",
   "retry": "Try again",
   "chooseCountry": "Choose a country",

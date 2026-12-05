@@ -196,6 +196,12 @@ abstract class AppLocalizations {
   /// **'Une erreur est survenue pendant la localisation.'**
   String get gpsError;
 
+  /// No description provided for @gpsDeniedBrowser.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le navigateur n’a pas accès à votre position. Sur iPhone : Réglages › Confidentialité et sécurité › Service de localisation › Sites web Safari › « Lorsque l’app est active ». Sur Android : autorisez la position pour ce site dans Chrome. Vous pouvez aussi choisir votre ville manuellement.'**
+  String get gpsDeniedBrowser;
+
   /// No description provided for @openSettings.
   ///
   /// In fr, this message translates to:

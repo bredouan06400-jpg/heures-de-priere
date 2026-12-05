@@ -1,5 +1,11 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
+
+import 'browser_geolocation_stub.dart'
+    if (dart.library.js_interop) 'browser_geolocation_web.dart';
 
 /// Résultat d'une demande de position.
 sealed class GpsResult {
@@ -27,6 +33,7 @@ class GpsService {
   /// Demande l'autorisation si nécessaire puis lit la position.
   /// Une précision moyenne suffit largement (heures de prière et Qibla).
   Future<GpsResult> currentPosition({bool requestPermission = true}) async {
+    if (kIsWeb) return _browserPosition();
     try {
       if (!await Geolocator.isLocationServiceEnabled()) {
         return const GpsFailure(GpsFailureReason.serviceDisabled);
@@ -63,6 +70,25 @@ class GpsService {
             ? GpsFailureReason.timeout
             : GpsFailureReason.error,
       );
+    }
+  }
+
+  /// Aperçu web : le navigateur affiche lui-même la demande d'autorisation.
+  /// Toute erreur est convertie en [GpsFailure] (jamais d'exception).
+  Future<GpsResult> _browserPosition() async {
+    try {
+      final p = await browserPosition().timeout(const Duration(seconds: 35));
+      return GpsSuccess(p.latitude, p.longitude);
+    } on BrowserGeolocationError catch (e) {
+      return GpsFailure(switch (e.code) {
+        1 => GpsFailureReason.deniedForever,
+        3 => GpsFailureReason.timeout,
+        _ => GpsFailureReason.error,
+      });
+    } on TimeoutException {
+      return const GpsFailure(GpsFailureReason.timeout);
+    } on Object {
+      return const GpsFailure(GpsFailureReason.error);
     }
   }
 

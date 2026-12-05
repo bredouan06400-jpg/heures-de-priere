@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,15 +9,23 @@ import '../data/gps_service.dart';
 /// Lance la localisation GPS et explique clairement un éventuel échec.
 /// Renvoie vrai si un lieu a été trouvé.
 Future<bool> locateWithFeedback(BuildContext context, WidgetRef ref) async {
-  final result = await ref
-      .read(locationControllerProvider.notifier)
-      .locateWithGps();
+  GpsResult result;
+  try {
+    result = await ref
+        .read(locationControllerProvider.notifier)
+        .locateWithGps();
+  } on Object {
+    // Filet de sécurité : un échec inattendu doit toujours être expliqué.
+    result = const GpsFailure(GpsFailureReason.error);
+  }
   if (result is GpsSuccess) return true;
   if (!context.mounted) return false;
   final l = context.l10n;
   final reason = (result as GpsFailure).reason;
   final message = switch (reason) {
     GpsFailureReason.serviceDisabled => l.gpsServiceDisabled,
+    GpsFailureReason.denied ||
+    GpsFailureReason.deniedForever when kIsWeb => l.gpsDeniedBrowser,
     GpsFailureReason.denied => l.gpsDenied,
     GpsFailureReason.deniedForever => l.gpsDeniedForever,
     GpsFailureReason.timeout => l.gpsTimeout,
@@ -29,8 +38,10 @@ Future<bool> locateWithFeedback(BuildContext context, WidgetRef ref) async {
       icon: const Icon(Icons.location_off_outlined),
       content: Text(message),
       actions: [
-        if (reason == GpsFailureReason.deniedForever ||
-            reason == GpsFailureReason.serviceDisabled)
+        // Un site web ne peut pas ouvrir les réglages du téléphone.
+        if (!kIsWeb &&
+            (reason == GpsFailureReason.deniedForever ||
+                reason == GpsFailureReason.serviceDisabled))
           TextButton(
             onPressed: () {
               Navigator.of(ctx).pop();

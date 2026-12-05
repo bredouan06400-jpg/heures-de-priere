@@ -63,6 +63,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gpsError => 'Une erreur est survenue pendant la localisation.';
 
   @override
+  String get gpsDeniedBrowser =>
+      'Le navigateur n’a pas accès à votre position. Sur iPhone : Réglages › Confidentialité et sécurité › Service de localisation › Sites web Safari › « Lorsque l’app est active ». Sur Android : autorisez la position pour ce site dans Chrome. Vous pouvez aussi choisir votre ville manuellement.';
+
+  @override
   String get openSettings => 'Ouvrir les réglages';
 
   @override
