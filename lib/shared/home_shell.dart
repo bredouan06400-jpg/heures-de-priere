@@ -1,0 +1,111 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../features/home_widget/application/home_widget_sync.dart';
+import '../features/learn/presentation/learn_screen.dart';
+import '../features/location/application/location_controller.dart';
+import '../features/notifications/application/notification_controller.dart';
+import '../features/prayer_times/presentation/prayer_times_screen.dart';
+import '../features/qibla/presentation/qibla_screen.dart';
+import '../features/settings/presentation/settings_screen.dart';
+import 'l10n_extensions.dart';
+
+/// Navigation par onglets : Horaires | Qibla | Apprendre | Réglages.
+class HomeShell extends ConsumerStatefulWidget {
+  const HomeShell({super.key});
+
+  @override
+  ConsumerState<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends ConsumerState<HomeShell> {
+  int _index = 0;
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    // Au retour dans l'application : mise à jour de la position si
+    // l'utilisateur a activé l'option et a voyagé.
+    _lifecycle = AppLifecycleListener(onResume: _onResume);
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) =>
+          ref.read(locationControllerProvider.notifier).refreshIfTravelling(),
+    );
+    // Reprogramme les notifications à chaque changement de lieu ou de réglage
+    // (et une première fois à l'ouverture).
+    ref.listenManual(
+      notificationJobInputProvider,
+      (_, input) => ref.read(notificationSyncProvider).sync(input),
+      fireImmediately: true,
+    );
+    // Même chose pour le widget d'écran d'accueil.
+    ref.listenManual(
+      widgetInputProvider,
+      (_, input) => ref.read(homeWidgetSyncProvider).sync(input),
+      fireImmediately: true,
+    );
+  }
+
+  /// Au retour dans l'application : position (si l'utilisateur voyage) et
+  /// reprogrammation des jours suivants (limite iOS de 64 notifications).
+  Future<void> _onResume() async {
+    await ref.read(locationControllerProvider.notifier).refreshIfTravelling();
+    if (!mounted) return;
+    await ref
+        .read(notificationSyncProvider)
+        .sync(ref.read(notificationJobInputProvider));
+    if (!mounted) return;
+    // Recalcule la semaine affichée par le widget.
+    await ref.read(homeWidgetSyncProvider).sync(ref.read(widgetInputProvider));
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Scaffold(
+      body: IndexedStack(
+        index: _index,
+        children: [
+          const PrayerTimesScreen(),
+          // La boussole n'écoute le capteur que lorsque l'onglet est visible.
+          QiblaScreen(active: _index == 1),
+          const LearnScreen(),
+          const SettingsScreen(),
+        ],
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _index,
+        onDestinationSelected: (i) => setState(() => _index = i),
+        destinations: [
+          NavigationDestination(
+            icon: const Icon(Icons.schedule_outlined),
+            selectedIcon: const Icon(Icons.schedule),
+            label: l.navTimes,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.explore_outlined),
+            selectedIcon: const Icon(Icons.explore),
+            label: l.navQibla,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.menu_book_outlined),
+            selectedIcon: const Icon(Icons.menu_book),
+            label: l.navLearn,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.settings_outlined),
+            selectedIcon: const Icon(Icons.settings),
+            label: l.navSettings,
+          ),
+        ],
+      ),
+    );
+  }
+}

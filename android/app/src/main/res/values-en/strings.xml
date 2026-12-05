@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Prayer Times</string>
+    <string name="widget_name">Next prayer</string>
+    <string name="widget_description">Shows the next prayer, a countdown and today’s times.</string>
+    <string name="widget_open_app">Open the app to update the times.</string>
+</resources>

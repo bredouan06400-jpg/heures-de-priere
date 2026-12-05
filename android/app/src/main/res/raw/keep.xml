@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Les sons de notification ne sont référencés que par leur nom (depuis Dart) :
+     on empêche la réduction des ressources de les supprimer en version release. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@raw/*" />

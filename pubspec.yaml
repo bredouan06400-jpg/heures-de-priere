@@ -1,0 +1,61 @@
+name: heures_de_priere
+description: "Heures de prière, Qibla et apprentissage de la prière. 100 % hors ligne, sans publicité ni traceur."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+
+  # État
+  flutter_riverpod: ^3.5.0
+
+  # Calculs religieux et astronomiques (100 % locaux)
+  adhan: ^2.0.0+1          # heures de prière (port Dart d'Adhan)
+  hijri: ^3.0.1            # calendrier hégirien (Umm al-Qura)
+  geomag: ^0.3.0           # déclinaison magnétique, modèle WMM-2025
+  timezone: ^0.11.2        # fuseaux horaires IANA et heure d'été
+
+  # Localisation
+  geolocator: ^14.1.2      # GPS
+  sqflite: ^2.4.6          # base des villes embarquée (GeoNames)
+  path: ^1.9.1
+
+  # Persistance des réglages
+  hive_ce: ^2.24.0
+  hive_ce_flutter: ^2.6.0
+
+  # Carte de secours pour la Qibla
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
+
+  intl: ^0.20.3
+  flutter_local_notifications: ^23.0.4
+  workmanager: ^0.10.10
+  permission_handler: ^13.0.2
+  pdf: ^3.13.1
+  printing: ^5.15.1
+  home_widget: ^0.10.0
+  sqflite_common_ffi_web: ^1.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.4.7
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/db/cities.db
+    - assets/learn/
+    - assets/fonts/

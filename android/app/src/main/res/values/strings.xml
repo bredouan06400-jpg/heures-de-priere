@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Heures de prière</string>
+    <string name="widget_name">Prochaine prière</string>
+    <string name="widget_description">Affiche la prochaine prière, le compte à rebours et les horaires du jour.</string>
+    <string name="widget_open_app">Ouvrez l’application pour mettre à jour les horaires.</string>
+</resources>

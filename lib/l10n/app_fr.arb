@@ -1,0 +1,451 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Heures de prière",
+  "navTimes": "Horaires",
+  "navQibla": "Qibla",
+  "navLearn": "Apprendre",
+  "navSettings": "Réglages",
+  "onboardingTitle": "Bienvenue",
+  "onboardingSubtitle": "Pour calculer les heures de prière et la direction de la Qibla, l'application a besoin de connaître votre ville.",
+  "locateMe": "Me localiser automatiquement",
+  "locateMeExplanation": "Votre position sert uniquement aux calculs, sur votre téléphone. Elle n'est jamais envoyée à un serveur.",
+  "chooseManually": "Choisir manuellement",
+  "locating": "Localisation en cours…",
+  "gpsServiceDisabled": "La localisation est désactivée sur le téléphone.",
+  "gpsDenied": "L'autorisation de localisation a été refusée.",
+  "gpsDeniedForever": "La localisation est bloquée pour cette application. Vous pouvez l'autoriser dans les réglages du téléphone.",
+  "gpsTimeout": "Impossible d'obtenir la position. Réessayez à l'extérieur ou près d'une fenêtre.",
+  "gpsError": "Une erreur est survenue pendant la localisation.",
+  "openSettings": "Ouvrir les réglages",
+  "retry": "Réessayer",
+  "chooseCountry": "Choisir un pays",
+  "searchCountry": "Rechercher un pays",
+  "chooseCity": "Choisir une ville",
+  "searchCity": "Rechercher une ville",
+  "searchCityAllCountries": "Rechercher une ville dans le monde",
+  "noResults": "Aucun résultat",
+  "myPlaces": "Mes lieux",
+  "addPlace": "Ajouter une ville",
+  "useMyLocation": "Utiliser ma position",
+  "removePlace": "Retirer",
+  "removePlaceConfirm": "Retirer {place} de vos lieux ?",
+  "@removePlaceConfirm": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "cancel": "Annuler",
+  "currentPlace": "Lieu actuel",
+  "detectedByGps": "Détectée par GPS",
+  "autoUpdateLocation": "Mise à jour automatique de la position",
+  "autoUpdateLocationSubtitle": "Quand vous voyagez, la ville est mise à jour à l'ouverture de l'application.",
+  "changePlace": "Changer de lieu",
+  "prayerFajr": "Fajr",
+  "prayerSunrise": "Shourouq",
+  "prayerDhuhr": "Dhohr",
+  "prayerAsr": "Asr",
+  "prayerMaghrib": "Maghrib",
+  "prayerIsha": "Icha",
+  "nextPrayerIn": "{prayer} dans",
+  "@nextPrayerIn": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "currentPrayerLabel": "En cours",
+  "monthlyCalendar": "Calendrier du mois",
+  "previousMonth": "Mois précédent",
+  "nextMonth": "Mois suivant",
+  "dayColumn": "Jour",
+  "timesShownIn": "Heures locales de {place} ({timezone})",
+  "@timesShownIn": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "timezone": {
+        "type": "String"
+      }
+    }
+  },
+  "methodUsed": "Méthode : {method}",
+  "@methodUsed": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaTitle": "Direction de la Qibla",
+  "qiblaBearing": "Qibla : {degrees}° depuis le nord",
+  "@qiblaBearing": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceToMecca": "{km} km de La Mecque",
+  "@distanceToMecca": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaAligned": "Vous êtes face à la Qibla",
+  "turnRight": "Tournez de {degrees}° vers la droite",
+  "@turnRight": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "turnLeft": "Tournez de {degrees}° vers la gauche",
+  "@turnLeft": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "holdFlat": "Tenez le téléphone à plat, écran vers le haut.",
+  "compassAccuracy": "Précision de la boussole : {level}",
+  "@compassAccuracy": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "accuracyHigh": "bonne",
+  "accuracyMedium": "moyenne",
+  "accuracyLow": "faible",
+  "accuracyUnreliable": "non fiable",
+  "accuracyUnknown": "inconnue",
+  "calibrate": "Calibrer",
+  "calibrationTitle": "Calibrer la boussole",
+  "calibrationStep1": "Tenez le téléphone devant vous et dessinez plusieurs fois un « 8 » dans l'air, en tournant le poignet.",
+  "calibrationStep2": "Éloignez-vous des objets métalliques ou magnétiques : ordinateur, haut-parleur, voiture, étui aimanté, poutres en acier.",
+  "calibrationStep3": "Retirez l'étui du téléphone s'il contient un aimant.",
+  "calibrationStep4": "Posez ensuite le téléphone à plat et attendez quelques secondes.",
+  "interferenceWarning": "Perturbation magnétique détectée : éloignez-vous des objets métalliques.",
+  "lowAccuracyWarning": "La boussole est peu précise. Calibrez-la avant de vous fier à la direction.",
+  "compassUnavailable": "Aucun capteur de boussole n'est disponible sur cet appareil. Utilisez la carte.",
+  "declinationInfo": "Déclinaison magnétique corrigée : {degrees}°",
+  "@declinationInfo": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "openQiblaMap": "Voir sur la carte",
+  "qiblaMapTitle": "Qibla sur la carte",
+  "qiblaMapExplanation": "La ligne relie votre position à la Kaaba par le plus court chemin. Repérez un bâtiment ou une rue dans cette direction.",
+  "qiblaMapPrivacy": "La carte télécharge des tuiles OpenStreetMap : le serveur de cartes voit la zone affichée.",
+  "kaaba": "Kaaba",
+  "yourPosition": "Votre position",
+  "compassDialLabel": "Boussole. Le téléphone pointe à {heading}°. La Qibla est à {qibla}°.",
+  "@compassDialLabel": {
+    "placeholders": {
+      "heading": {
+        "type": "String"
+      },
+      "qibla": {
+        "type": "String"
+      }
+    }
+  },
+  "cardinalN": "N",
+  "cardinalE": "E",
+  "cardinalS": "S",
+  "cardinalW": "O",
+  "learnTitle": "Apprendre la prière",
+  "settingsTitle": "Réglages",
+  "sectionAppearance": "Apparence",
+  "theme": "Thème",
+  "themeSystem": "Automatique",
+  "themeLight": "Clair",
+  "themeDark": "Sombre",
+  "language": "Langue",
+  "languageSystem": "Langue du téléphone",
+  "textSize": "Taille du texte",
+  "textSizeNormal": "Normale",
+  "textSizeLarge": "Grande",
+  "textSizeExtraLarge": "Très grande",
+  "sectionCalculation": "Calcul des horaires",
+  "calculationMethod": "Méthode de calcul",
+  "methodAuto": "Automatique selon le pays",
+  "methodAutoCurrent": "Automatique : {method}",
+  "@methodAutoCurrent": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "methodMwl": "Ligue islamique mondiale",
+  "methodIsna": "ISNA (Amérique du Nord)",
+  "methodEgypt": "Autorité égyptienne",
+  "methodUmmAlQura": "Umm al-Qura (La Mecque)",
+  "methodKarachi": "Université de Karachi",
+  "methodUoif": "UOIF (France, 12°)",
+  "methodDiyanet": "Diyanet (Turquie)",
+  "methodGulf": "Région du Golfe",
+  "methodKuwait": "Koweït",
+  "methodQatar": "Qatar",
+  "methodSingapore": "Singapour / Asie du Sud-Est",
+  "methodMoonsighting": "Moonsighting Committee",
+  "methodCustom": "Personnalisée",
+  "customAngles": "Angles personnalisés",
+  "fajrAngle": "Angle de Fajr : {degrees}°",
+  "@fajrAngle": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "ishaAngle": "Angle d'Icha : {degrees}°",
+  "@ishaAngle": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "asrMadhab": "Calcul de Asr",
+  "madhabStandard": "Chaféite, malékite, hanbalite",
+  "madhabHanafi": "Hanafite",
+  "highLatitudeRule": "Hautes latitudes",
+  "highLatitudeAuto": "Automatique (recommandé)",
+  "highLatitudeMiddle": "Milieu de la nuit",
+  "highLatitudeSeventh": "Septième de la nuit",
+  "highLatitudeAngle": "Selon l'angle",
+  "adjustments": "Ajustements manuels",
+  "adjustmentsSubtitle": "Décalez une prière de quelques minutes pour suivre votre mosquée.",
+  "minutesValue": "{minutes} min",
+  "@minutesValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "hijriAdjustment": "Décalage du calendrier hégirien",
+  "daysValue": "{days} j",
+  "@daysValue": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionPlaces": "Lieux",
+  "sectionAbout": "À propos",
+  "privacyPolicy": "Politique de confidentialité",
+  "dataSources": "Sources des données",
+  "dataSourcesBody": "Villes : GeoNames (CC BY 4.0). Horaires : bibliothèque Adhan. Calendrier hégirien : Umm al-Qura. Déclinaison magnétique : modèle WMM-2025 (NOAA/BGS). Carte : © contributeurs OpenStreetMap.",
+  "privacyPolicyBody": "Cette application ne contient ni publicité ni traceur, et ne crée aucun compte.\n\n• Position : utilisée uniquement sur votre téléphone pour calculer les horaires et la direction de la Qibla. Elle n'est jamais envoyée à nos serveurs (l'application n'en a pas).\n• Données enregistrées : vos réglages et vos villes favorites restent sur l'appareil. Désinstaller l'application les supprime.\n• Carte de la Qibla : si vous l'ouvrez, les images de la carte sont téléchargées depuis les serveurs d'OpenStreetMap, qui reçoivent donc la zone affichée et votre adresse IP, comme pour tout site web.\n• Aucune autre connexion à Internet n'est nécessaire : horaires, villes et boussole fonctionnent hors ligne.",
+  "notifPrayerBody": "C'est l'heure de la prière de {prayer} ({place}).",
+  "@notifPrayerBody": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSunriseBody": "Lever du soleil à {place} : fin du temps de Fajr.",
+  "@notifSunriseBody": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "notifReminderTitle": "{prayer} dans {minutes} min",
+  "@notifReminderTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "notifReminderBody": "La prière de {prayer} est à {time}.",
+  "@notifReminderBody": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsTitle": "Notifications et Adhan",
+  "notificationsEnable": "Activer les notifications",
+  "notificationsEnableSubtitle": "Une alerte à l'heure de chaque prière, même quand l'application est fermée.",
+  "notificationsPerPrayer": "Prières",
+  "notificationSound": "Son",
+  "soundSystem": "Son du téléphone",
+  "soundBeep": "Bip",
+  "soundSilent": "Silencieux",
+  "soundAdhanMakkah": "Adhan de La Mecque",
+  "soundAdhanMadinah": "Adhan de Médine",
+  "soundAdhanFajr": "Adhan de Fajr",
+  "reminderBefore": "Rappel avant la prière",
+  "reminderNone": "Aucun",
+  "bypassDnd": "Ignorer le mode Ne pas déranger",
+  "bypassDndSubtitle": "L'alerte sonne même en mode Ne pas déranger (autorisation Android nécessaire).",
+  "testNotification": "Tester la notification",
+  "testNotificationBody": "Voici le son choisi pour {prayer}.",
+  "@testNotificationBody": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "permissionsTitle": "Autorisations",
+  "permissionNotificationsMissing": "Les notifications sont bloquées. Autorisez-les pour recevoir les alertes.",
+  "permissionExactMissing": "Les alarmes exactes ne sont pas autorisées : les alertes peuvent arriver avec quelques minutes de retard.",
+  "permissionBatteryMissing": "L'optimisation de la batterie peut retarder les alertes. Désactivez-la pour cette application.",
+  "permissionDndMissing": "L'accès au mode Ne pas déranger n'est pas accordé.",
+  "allow": "Autoriser",
+  "adhanNotBundled": "Aucun Adhan n'est encore intégré à cette version : le bip est utilisé par défaut.",
+  "iosSoundLimit": "Sur iPhone, un son de notification dure 30 secondes au maximum.",
+  "notificationsScheduledInfo": "Les alertes des 7 prochains jours sont programmées et mises à jour automatiquement.",
+  "learnProgress": "{done} leçon(s) terminée(s) sur {total}",
+  "@learnProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "learnReviewPending": "Contenu en attente de relecture par une personne qualifiée. En cas de doute, demandez conseil à un imam.",
+  "learnLessons": "Leçons",
+  "guidedPrayer": "Prière guidée",
+  "guidedPrayerSubtitle": "Suivez une prière position par position, à votre rythme.",
+  "guidedTimesDone": "Faite {count} fois",
+  "@guidedTimesDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "rakaatCount": "{count} rak'at",
+  "@rakaatCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "rakaaProgress": "Rak'a {current} sur {total}",
+  "@rakaaProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "stepProgress": "Étape {current} sur {total}",
+  "@stepProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "recitationsTitle": "Invocations de la prière",
+  "recitationsSubtitle": "Texte arabe, transcription et traduction.",
+  "previous": "Précédent",
+  "next": "Suivant",
+  "finish": "Terminer",
+  "lessonCompleted": "Leçon terminée",
+  "guidedCompleted": "Prière terminée",
+  "recitedAloud": "À voix haute",
+  "recitedSilently": "À voix basse",
+  "sourcesLabel": "Sources",
+  "sourceQuran": "Coran {ref}",
+  "@sourceQuran": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceBukhari": "Sahih al-Bukhari, n° {ref}",
+  "@sourceBukhari": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceMuslim": "Sahih Muslim, n° {ref}",
+  "@sourceMuslim": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceAbuDawud": "Sunan Abi Dawud, n° {ref}",
+  "@sourceAbuDawud": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceConsensus": "Consensus des savants (ijmâ')",
+  "postureStanding": "Debout",
+  "postureTakbir": "Debout, mains levées",
+  "postureBowing": "Inclinaison",
+  "postureProstrating": "Prosternation",
+  "postureSitting": "Assis",
+  "postureSalam": "Assis, la tête tournée",
+  "learnContentError": "Impossible de charger le contenu.",
+  "resetProgress": "Réinitialiser la progression",
+  "hijriColumn": "Hégire",
+  "exportPdf": "Exporter en PDF",
+  "pdfShare": "Partager ou enregistrer",
+  "pdfPrint": "Imprimer",
+  "pdfError": "Impossible de créer le PDF.",
+  "pdfFooter": "Horaires calculés sur le téléphone par l'application Heures de prière. En cas de doute, référez-vous à votre mosquée.",
+  "pdfGenerated": "Créé le {date}",
+  "@pdfGenerated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "timeZoneLabel": "Fuseau horaire",
+  "widgetNextPrayer": "Prochaine prière",
+  "widgetStale": "Ouvrez l'application pour mettre à jour les horaires."
+}

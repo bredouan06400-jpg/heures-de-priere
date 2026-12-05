@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مواقيت الصلاة</string>
+    <string name="widget_name">الصلاة القادمة</string>
+    <string name="widget_description">يعرض الصلاة القادمة والعد التنازلي ومواقيت اليوم.</string>
+    <string name="widget_open_app">افتح التطبيق لتحديث المواقيت.</string>
+</resources>

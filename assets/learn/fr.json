@@ -1,0 +1,263 @@
+{
+  "disclaimer": "Ce contenu décrit la prière telle qu'elle est généralement enseignée. Certains détails varient selon les écoles juridiques (madhhab), par exemple la position des mains ou le fait de lever les mains à chaque takbir. En cas de doute, demandez conseil à un imam ou à une personne de confiance.",
+  "lessons": {
+    "before": {
+      "title": "Avant la prière",
+      "summary": "Pureté, heure, tenue, direction et intention."
+    },
+    "wudu": {
+      "title": "Les ablutions (wudu)",
+      "summary": "La purification qui précède la prière, étape par étape."
+    },
+    "prayer": {
+      "title": "La prière pas à pas",
+      "summary": "Chaque position et ce que l'on dit, du takbir au salam."
+    },
+    "rakaat": {
+      "title": "Nombre d'unités (rak'at)",
+      "summary": "Combien de rak'at pour chacune des cinq prières."
+    }
+  },
+  "steps": {
+    "before_purity": {
+      "title": "Être en état de pureté",
+      "text": "La prière n'est valable qu'en état de pureté. Après un besoin naturel, un sommeil profond ou une perte de connaissance, on refait les ablutions (wudu). Après un rapport intime, ou à la fin des menstrues ou des lochies, on fait un bain rituel complet (ghusl). Le corps, les vêtements et le lieu de prière doivent aussi être propres."
+    },
+    "before_time": {
+      "title": "Respecter l'heure",
+      "text": "Chaque prière a un moment précis, du début de son heure jusqu'à l'heure de la suivante (pour Fajr, jusqu'au lever du soleil). L'onglet Horaires indique ces moments pour votre ville. Il est recommandé de prier tôt dans le temps de la prière."
+    },
+    "before_clothing": {
+      "title": "Une tenue correcte",
+      "text": "On prie dans une tenue propre et décente. L'homme couvre au moins ce qui va du nombril aux genoux, et de préférence les épaules. La femme couvre tout le corps sauf le visage et les mains."
+    },
+    "before_qibla": {
+      "title": "Se tourner vers la Qibla",
+      "text": "On prie face à la Kaaba, à La Mecque. L'onglet Qibla indique cette direction. Si on ne peut pas la connaître malgré ses efforts, on prie dans la direction qui semble la plus probable."
+    },
+    "before_intention": {
+      "title": "L'intention",
+      "text": "L'intention (niyya) se fait dans le cœur : savoir quelle prière on accomplit, par exemple la prière de Dhohr. Il n'est pas nécessaire de la prononcer à voix haute."
+    },
+    "wudu_intention": {
+      "title": "Intention et basmala",
+      "text": "Formulez dans votre cœur l'intention de faire les ablutions, puis dites « Bismillah »."
+    },
+    "wudu_hands": {
+      "title": "Les mains",
+      "text": "Lavez les deux mains jusqu'aux poignets, trois fois, en passant l'eau entre les doigts."
+    },
+    "wudu_mouth": {
+      "title": "La bouche",
+      "text": "Prenez de l'eau dans la main droite, rincez-vous la bouche et recrachez. Trois fois."
+    },
+    "wudu_nose": {
+      "title": "Le nez",
+      "text": "Aspirez un peu d'eau par le nez avec la main droite, puis rejetez-la en vous aidant de la main gauche. Trois fois."
+    },
+    "wudu_face": {
+      "title": "Le visage",
+      "text": "Lavez tout le visage, du haut du front jusqu'au menton et d'une oreille à l'autre. Trois fois. Celui qui a une barbe épaisse passe ses doigts mouillés à travers."
+    },
+    "wudu_arms": {
+      "title": "Les avant-bras",
+      "text": "Lavez le bras droit, des doigts jusqu'au coude inclus, trois fois, puis le bras gauche de la même façon."
+    },
+    "wudu_head": {
+      "title": "La tête et les oreilles",
+      "text": "Passez les mains mouillées sur la tête, du front jusqu'à la nuque, puis revenez vers le front. Une seule fois. On passe ensuite généralement les doigts mouillés sur les oreilles, à l'intérieur avec l'index et à l'extérieur avec le pouce."
+    },
+    "wudu_feet": {
+      "title": "Les pieds",
+      "text": "Lavez le pied droit jusqu'aux chevilles incluses, trois fois, en passant l'eau entre les orteils, puis le pied gauche de la même façon."
+    },
+    "wudu_after": {
+      "title": "Après les ablutions",
+      "text": "Il est recommandé de prononcer l'attestation de foi. Les ablutions restent valables jusqu'à ce qu'une chose les annule : besoin naturel, gaz, sommeil profond, perte de connaissance."
+    },
+    "prayer_takbir": {
+      "title": "Le takbir d'ouverture",
+      "text": "Debout, face à la Qibla, levez les mains à hauteur des épaules ou des oreilles et dites « Allahu akbar ». La prière commence : on ne parle plus et on ne se détourne plus de la Qibla. Placez ensuite les mains sur la poitrine, la droite sur la gauche, ou laissez-les le long du corps selon votre école."
+    },
+    "prayer_opening": {
+      "title": "L'invocation d'ouverture",
+      "text": "Il est recommandé de réciter à voix basse l'invocation d'ouverture, puis de demander la protection de Dieu contre Satan, au début de la première rak'a."
+    },
+    "prayer_fatiha": {
+      "title": "La Fatiha",
+      "text": "Récitez la sourate al-Fatiha. Elle est obligatoire dans chaque rak'a. À la fin, on dit « Amin »."
+    },
+    "prayer_surah": {
+      "title": "Une autre sourate",
+      "text": "Dans les deux premières rak'at, récitez ensuite une autre sourate ou quelques versets, par exemple la sourate al-Ikhlas ci-dessous. Dans la troisième et la quatrième rak'a, on se contente de la Fatiha."
+    },
+    "prayer_ruku": {
+      "title": "L'inclinaison (ruku')",
+      "text": "Dites « Allahu akbar » et inclinez-vous, le dos droit et les mains posées sur les genoux. Restez calmement dans cette position et dites trois fois « Subhana rabbiya l-ʿadhim »."
+    },
+    "prayer_itidal": {
+      "title": "Le redressement",
+      "text": "Relevez-vous en disant « Samiʿa Allahu liman hamidah », puis, une fois bien droit, « Rabbana wa laka l-hamd ». Marquez un court moment d'immobilité."
+    },
+    "prayer_sujud": {
+      "title": "La prosternation (sujud)",
+      "text": "Dites « Allahu akbar » et prosternez-vous sur sept parties du corps : le front avec le nez, les deux mains, les deux genoux et les orteils des deux pieds. Dites trois fois « Subhana rabbiya l-aʿla »."
+    },
+    "prayer_jalsa": {
+      "title": "L'assise entre les deux prosternations",
+      "text": "Relevez-vous en disant « Allahu akbar » et asseyez-vous calmement. Il est recommandé de dire « Rabbi ghfir li »."
+    },
+    "prayer_second_sujud": {
+      "title": "La seconde prosternation",
+      "text": "Dites « Allahu akbar » et faites une seconde prosternation comme la première. Une rak'a est terminée. Relevez-vous en disant « Allahu akbar » pour la rak'a suivante, ou restez assis si c'est le moment du tashahhud."
+    },
+    "prayer_tashahhud": {
+      "title": "Le tashahhud",
+      "text": "Après la deuxième rak'a, et à la dernière, on reste assis et on récite le tashahhud. Si la prière compte trois ou quatre rak'at, on se relève après le premier tashahhud en disant « Allahu akbar »."
+    },
+    "prayer_salawat": {
+      "title": "La prière sur le Prophète",
+      "text": "À l'assise finale, après le tashahhud, on récite la prière sur le Prophète (as-salat al-ibrahimiyya). On peut ensuite faire une invocation personnelle."
+    },
+    "prayer_salam": {
+      "title": "Le salam",
+      "text": "Tournez la tête à droite en disant « As-salamu ʿalaykum wa rahmatu Allah », puis à gauche en disant la même chose. La prière est terminée."
+    },
+    "rakaat_overview": {
+      "title": "Les cinq prières",
+      "text": "Chaque jour, le musulman accomplit cinq prières obligatoires, soit dix-sept rak'at en tout. Une rak'a comprend la station debout avec la récitation, l'inclinaison, le redressement et deux prosternations."
+    },
+    "rakaat_fajr": {
+      "title": "Fajr : 2 rak'at",
+      "text": "Deux rak'at, récitées à voix haute. Tashahhud et salam après la deuxième rak'a."
+    },
+    "rakaat_dhuhr": {
+      "title": "Dhohr : 4 rak'at",
+      "text": "Quatre rak'at, récitées à voix basse. Premier tashahhud après la deuxième rak'a, puis Fatiha seule dans la troisième et la quatrième."
+    },
+    "rakaat_asr": {
+      "title": "Asr : 4 rak'at",
+      "text": "Quatre rak'at, récitées à voix basse, comme Dhohr."
+    },
+    "rakaat_maghrib": {
+      "title": "Maghrib : 3 rak'at",
+      "text": "Trois rak'at. Les deux premières à voix haute, la troisième à voix basse avec la Fatiha seule."
+    },
+    "rakaat_isha": {
+      "title": "Icha : 4 rak'at",
+      "text": "Quatre rak'at. Les deux premières à voix haute, les deux dernières à voix basse avec la Fatiha seule."
+    }
+  },
+  "recitations": {
+    "bismillah": {
+      "title": "Basmala",
+      "translation": "Au nom de Dieu."
+    },
+    "wudu_shahada": {
+      "title": "Attestation de foi",
+      "translation": "J'atteste qu'il n'y a de divinité que Dieu, Seul, sans associé, et j'atteste que Muhammad est Son serviteur et Son messager."
+    },
+    "takbir": {
+      "title": "Takbir",
+      "translation": "Dieu est le plus grand."
+    },
+    "opening": {
+      "title": "Invocation d'ouverture",
+      "translation": "Gloire à Toi, ô Dieu, et louange à Toi. Béni soit Ton nom, élevée soit Ta majesté, et il n'y a pas de divinité en dehors de Toi."
+    },
+    "taawwudh": {
+      "title": "Demande de protection",
+      "translation": "Je cherche refuge auprès de Dieu contre Satan le maudit."
+    },
+    "fatiha": {
+      "title": "Sourate al-Fatiha (1)",
+      "translation": "Au nom de Dieu, le Tout Miséricordieux, le Très Miséricordieux. Louange à Dieu, Seigneur des mondes, le Tout Miséricordieux, le Très Miséricordieux, Maître du Jour de la rétribution. C'est Toi que nous adorons, et c'est Toi dont nous implorons l'aide. Guide-nous sur le droit chemin, le chemin de ceux que Tu as comblés de bienfaits, non pas de ceux qui ont encouru Ta colère, ni des égarés."
+    },
+    "ikhlas": {
+      "title": "Sourate al-Ikhlas (112)",
+      "translation": "Dis : Il est Dieu, Unique. Dieu, Celui dont tout dépend. Il n'a pas engendré et n'a pas été engendré, et nul n'est égal à Lui."
+    },
+    "ruku": {
+      "title": "Dans l'inclinaison (3 fois)",
+      "translation": "Gloire à mon Seigneur, le Très Grand."
+    },
+    "itidal": {
+      "title": "En se redressant",
+      "translation": "Dieu entend celui qui Le loue. Notre Seigneur, à Toi la louange."
+    },
+    "sujud": {
+      "title": "Dans la prosternation (3 fois)",
+      "translation": "Gloire à mon Seigneur, le Très Haut."
+    },
+    "jalsa": {
+      "title": "Entre les deux prosternations",
+      "translation": "Seigneur, pardonne-moi."
+    },
+    "tashahhud": {
+      "title": "Tashahhud",
+      "translation": "Les salutations sont à Dieu, ainsi que les prières et les bonnes choses. Que la paix soit sur toi, ô Prophète, ainsi que la miséricorde de Dieu et Ses bénédictions. Que la paix soit sur nous et sur les serviteurs vertueux de Dieu. J'atteste qu'il n'y a de divinité que Dieu, et j'atteste que Muhammad est Son serviteur et Son messager."
+    },
+    "salawat": {
+      "title": "Prière sur le Prophète",
+      "translation": "Ô Dieu, prie sur Muhammad et sur la famille de Muhammad, comme Tu as prié sur Abraham et sur la famille d'Abraham ; Tu es certes digne de louange et de gloire. Ô Dieu, bénis Muhammad et la famille de Muhammad, comme Tu as béni Abraham et la famille d'Abraham ; Tu es certes digne de louange et de gloire."
+    },
+    "salam": {
+      "title": "Salutation finale",
+      "translation": "Que la paix soit sur vous, ainsi que la miséricorde de Dieu."
+    }
+  },
+  "guided": {
+    "intention": {
+      "title": "Intention",
+      "text": "Debout, face à la Qibla. Formulez dans votre cœur l'intention d'accomplir cette prière."
+    },
+    "takbir": {
+      "title": "Takbir d'ouverture",
+      "text": "Levez les mains et dites « Allahu akbar ». Placez ensuite les mains selon votre école."
+    },
+    "opening": {
+      "title": "Invocation d'ouverture",
+      "text": "Recommandée, à voix basse."
+    },
+    "fatiha": {
+      "title": "Al-Fatiha",
+      "text": "Obligatoire. Terminez par « Amin »."
+    },
+    "surah": {
+      "title": "Une autre sourate",
+      "text": "Une sourate de votre choix, par exemple al-Ikhlas."
+    },
+    "ruku": {
+      "title": "Inclinaison",
+      "text": "« Allahu akbar », puis inclinez-vous, mains sur les genoux, le dos droit."
+    },
+    "itidal": {
+      "title": "Redressement",
+      "text": "Relevez-vous et restez un instant bien droit."
+    },
+    "sujud": {
+      "title": "Prosternation",
+      "text": "« Allahu akbar », puis prosternez-vous : front et nez, mains, genoux, orteils."
+    },
+    "jalsa": {
+      "title": "Assise",
+      "text": "« Allahu akbar », relevez-vous et asseyez-vous calmement."
+    },
+    "rise": {
+      "title": "Debout",
+      "text": "« Allahu akbar », levez-vous pour la rak'a suivante."
+    },
+    "tashahhud_middle": {
+      "title": "Premier tashahhud",
+      "text": "Restez assis et récitez le tashahhud, puis relevez-vous."
+    },
+    "tashahhud_final": {
+      "title": "Tashahhud final",
+      "text": "Restez assis : tashahhud, puis prière sur le Prophète."
+    },
+    "salam": {
+      "title": "Salam",
+      "text": "À droite, puis à gauche. La prière est terminée."
+    }
+  }
+}

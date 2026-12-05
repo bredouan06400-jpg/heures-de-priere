@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Groupe d'applications partagé avec l'extension PrayerWidget (données du
+     widget). À activer dans Xcode : Runner > Signing & Capabilities >
+     App Groups ; ce fichier est alors référencé par la cible Runner. -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.heuresdepriere.heuresDePriere</string>
+	</array>
+</dict>
+</plist>

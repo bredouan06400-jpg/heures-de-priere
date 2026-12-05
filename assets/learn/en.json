@@ -1,0 +1,263 @@
+{
+  "disclaimer": "This content describes the prayer as it is commonly taught. Some details vary between schools of law (madhhab), such as the position of the hands or raising the hands at each takbir. If in doubt, ask an imam or someone you trust.",
+  "lessons": {
+    "before": {
+      "title": "Before the prayer",
+      "summary": "Purity, time, clothing, direction and intention."
+    },
+    "wudu": {
+      "title": "Ablution (wudu)",
+      "summary": "The purification before prayer, step by step."
+    },
+    "prayer": {
+      "title": "The prayer step by step",
+      "summary": "Each position and what to say, from takbir to salam."
+    },
+    "rakaat": {
+      "title": "Number of units (rak'at)",
+      "summary": "How many rak'at for each of the five prayers."
+    }
+  },
+  "steps": {
+    "before_purity": {
+      "title": "Being in a state of purity",
+      "text": "Prayer is only valid in a state of purity. After using the toilet, deep sleep or loss of consciousness, perform ablution (wudu) again. After sexual intercourse, or at the end of menstruation or post-natal bleeding, take a full ritual bath (ghusl). The body, clothes and place of prayer must also be clean."
+    },
+    "before_time": {
+      "title": "Praying on time",
+      "text": "Each prayer has its own period, from the start of its time until the time of the next one (for Fajr, until sunrise). The Times tab shows these periods for your city. It is recommended to pray early in the prayer's time."
+    },
+    "before_clothing": {
+      "title": "Proper clothing",
+      "text": "Pray in clean and modest clothing. Men cover at least from the navel to the knees, preferably the shoulders too. Women cover the whole body except the face and hands."
+    },
+    "before_qibla": {
+      "title": "Facing the Qibla",
+      "text": "Pray facing the Kaaba in Makkah. The Qibla tab shows this direction. If you cannot determine it despite your efforts, pray in the direction that seems most likely."
+    },
+    "before_intention": {
+      "title": "Intention",
+      "text": "The intention (niyya) is made in the heart: knowing which prayer you are performing, for example the Dhuhr prayer. It does not need to be said aloud."
+    },
+    "wudu_intention": {
+      "title": "Intention and basmala",
+      "text": "Make the intention of ablution in your heart, then say « Bismillah »."
+    },
+    "wudu_hands": {
+      "title": "Hands",
+      "text": "Wash both hands up to the wrists three times, passing water between the fingers."
+    },
+    "wudu_mouth": {
+      "title": "Mouth",
+      "text": "Take water in your right hand, rinse your mouth and spit it out. Three times."
+    },
+    "wudu_nose": {
+      "title": "Nose",
+      "text": "Draw a little water into the nose with your right hand, then blow it out using your left hand. Three times."
+    },
+    "wudu_face": {
+      "title": "Face",
+      "text": "Wash the whole face, from the top of the forehead to the chin and from one ear to the other. Three times. Someone with a thick beard runs wet fingers through it."
+    },
+    "wudu_arms": {
+      "title": "Forearms",
+      "text": "Wash the right arm from the fingers up to and including the elbow, three times, then the left arm in the same way."
+    },
+    "wudu_head": {
+      "title": "Head and ears",
+      "text": "Pass your wet hands over your head, from the forehead to the nape of the neck and back to the forehead. Once only. Then the wet fingers are usually passed over the ears, inside with the index finger and outside with the thumb."
+    },
+    "wudu_feet": {
+      "title": "Feet",
+      "text": "Wash the right foot up to and including the ankles, three times, passing water between the toes, then the left foot in the same way."
+    },
+    "wudu_after": {
+      "title": "After ablution",
+      "text": "It is recommended to say the testimony of faith. Ablution remains valid until something breaks it: using the toilet, passing wind, deep sleep, loss of consciousness."
+    },
+    "prayer_takbir": {
+      "title": "The opening takbir",
+      "text": "Standing, facing the Qibla, raise your hands to the level of the shoulders or ears and say « Allahu akbar ». The prayer has begun: you no longer speak or turn away from the Qibla. Then place your hands on your chest, right over left, or leave them by your sides, according to your school."
+    },
+    "prayer_opening": {
+      "title": "The opening supplication",
+      "text": "It is recommended to recite the opening supplication quietly, then seek God's protection from Satan, at the start of the first rak'a."
+    },
+    "prayer_fatiha": {
+      "title": "Al-Fatiha",
+      "text": "Recite Surat al-Fatiha. It is obligatory in every rak'a. At the end, say « Amin »."
+    },
+    "prayer_surah": {
+      "title": "Another surah",
+      "text": "In the first two rak'at, then recite another surah or a few verses, for example Surat al-Ikhlas below. In the third and fourth rak'a, al-Fatiha alone is recited."
+    },
+    "prayer_ruku": {
+      "title": "Bowing (ruku')",
+      "text": "Say « Allahu akbar » and bow, back straight and hands on your knees. Stay calmly in this position and say « Subhana rabbiya l-ʿadhim » three times."
+    },
+    "prayer_itidal": {
+      "title": "Rising from bowing",
+      "text": "Rise saying « Samiʿa Allahu liman hamidah », then, once upright, « Rabbana wa laka l-hamd ». Pause briefly."
+    },
+    "prayer_sujud": {
+      "title": "Prostration (sujud)",
+      "text": "Say « Allahu akbar » and prostrate on seven parts of the body: the forehead with the nose, both hands, both knees and the toes of both feet. Say « Subhana rabbiya l-aʿla » three times."
+    },
+    "prayer_jalsa": {
+      "title": "Sitting between the two prostrations",
+      "text": "Rise saying « Allahu akbar » and sit calmly. It is recommended to say « Rabbi ghfir li »."
+    },
+    "prayer_second_sujud": {
+      "title": "The second prostration",
+      "text": "Say « Allahu akbar » and prostrate a second time as before. One rak'a is complete. Stand up saying « Allahu akbar » for the next rak'a, or remain seated if it is time for the tashahhud."
+    },
+    "prayer_tashahhud": {
+      "title": "The tashahhud",
+      "text": "After the second rak'a, and in the last one, remain seated and recite the tashahhud. If the prayer has three or four rak'at, stand up after the first tashahhud saying « Allahu akbar »."
+    },
+    "prayer_salawat": {
+      "title": "Prayer upon the Prophet",
+      "text": "In the final sitting, after the tashahhud, recite the prayer upon the Prophet (as-salat al-ibrahimiyya). You may then make a personal supplication."
+    },
+    "prayer_salam": {
+      "title": "The salam",
+      "text": "Turn your head to the right saying « As-salamu ʿalaykum wa rahmatu Allah », then to the left saying the same. The prayer is complete."
+    },
+    "rakaat_overview": {
+      "title": "The five prayers",
+      "text": "Each day, a Muslim performs five obligatory prayers, seventeen rak'at in total. A rak'a consists of standing with recitation, bowing, rising and two prostrations."
+    },
+    "rakaat_fajr": {
+      "title": "Fajr: 2 rak'at",
+      "text": "Two rak'at, recited aloud. Tashahhud and salam after the second rak'a."
+    },
+    "rakaat_dhuhr": {
+      "title": "Dhuhr: 4 rak'at",
+      "text": "Four rak'at, recited silently. First tashahhud after the second rak'a, then al-Fatiha alone in the third and fourth."
+    },
+    "rakaat_asr": {
+      "title": "Asr: 4 rak'at",
+      "text": "Four rak'at, recited silently, like Dhuhr."
+    },
+    "rakaat_maghrib": {
+      "title": "Maghrib: 3 rak'at",
+      "text": "Three rak'at. The first two aloud, the third silently with al-Fatiha alone."
+    },
+    "rakaat_isha": {
+      "title": "Isha: 4 rak'at",
+      "text": "Four rak'at. The first two aloud, the last two silently with al-Fatiha alone."
+    }
+  },
+  "recitations": {
+    "bismillah": {
+      "title": "Basmala",
+      "translation": "In the name of God."
+    },
+    "wudu_shahada": {
+      "title": "Testimony of faith",
+      "translation": "I bear witness that there is no god but God, alone, without partner, and I bear witness that Muhammad is His servant and His messenger."
+    },
+    "takbir": {
+      "title": "Takbir",
+      "translation": "God is the greatest."
+    },
+    "opening": {
+      "title": "Opening supplication",
+      "translation": "Glory be to You, O God, and praise be to You. Blessed is Your name, exalted is Your majesty, and there is no god besides You."
+    },
+    "taawwudh": {
+      "title": "Seeking protection",
+      "translation": "I seek refuge with God from Satan the accursed."
+    },
+    "fatiha": {
+      "title": "Surat al-Fatiha (1)",
+      "translation": "In the name of God, the Most Gracious, the Most Merciful. Praise be to God, Lord of the worlds, the Most Gracious, the Most Merciful, Master of the Day of Judgement. You alone we worship, and You alone we ask for help. Guide us to the straight path, the path of those You have blessed, not of those who have earned Your anger, nor of those who are astray."
+    },
+    "ikhlas": {
+      "title": "Surat al-Ikhlas (112)",
+      "translation": "Say: He is God, the One. God, on whom all depend. He has not begotten, nor was He begotten, and there is none equal to Him."
+    },
+    "ruku": {
+      "title": "While bowing (3 times)",
+      "translation": "Glory be to my Lord, the Most Great."
+    },
+    "itidal": {
+      "title": "When rising",
+      "translation": "God hears the one who praises Him. Our Lord, to You belongs all praise."
+    },
+    "sujud": {
+      "title": "In prostration (3 times)",
+      "translation": "Glory be to my Lord, the Most High."
+    },
+    "jalsa": {
+      "title": "Between the two prostrations",
+      "translation": "My Lord, forgive me."
+    },
+    "tashahhud": {
+      "title": "Tashahhud",
+      "translation": "Greetings belong to God, as do prayers and all good things. Peace be upon you, O Prophet, and the mercy of God and His blessings. Peace be upon us and upon the righteous servants of God. I bear witness that there is no god but God, and I bear witness that Muhammad is His servant and His messenger."
+    },
+    "salawat": {
+      "title": "Prayer upon the Prophet",
+      "translation": "O God, send prayers upon Muhammad and the family of Muhammad, as You sent prayers upon Abraham and the family of Abraham; You are indeed Praiseworthy, Glorious. O God, bless Muhammad and the family of Muhammad, as You blessed Abraham and the family of Abraham; You are indeed Praiseworthy, Glorious."
+    },
+    "salam": {
+      "title": "Final greeting",
+      "translation": "Peace be upon you, and the mercy of God."
+    }
+  },
+  "guided": {
+    "intention": {
+      "title": "Intention",
+      "text": "Stand facing the Qibla. Make the intention for this prayer in your heart."
+    },
+    "takbir": {
+      "title": "Opening takbir",
+      "text": "Raise your hands and say « Allahu akbar ». Then place your hands according to your school."
+    },
+    "opening": {
+      "title": "Opening supplication",
+      "text": "Recommended, said quietly."
+    },
+    "fatiha": {
+      "title": "Al-Fatiha",
+      "text": "Obligatory. End with « Amin »."
+    },
+    "surah": {
+      "title": "Another surah",
+      "text": "A surah of your choice, for example al-Ikhlas."
+    },
+    "ruku": {
+      "title": "Bowing",
+      "text": "« Allahu akbar », then bow, hands on knees, back straight."
+    },
+    "itidal": {
+      "title": "Rising",
+      "text": "Rise and stand upright for a moment."
+    },
+    "sujud": {
+      "title": "Prostration",
+      "text": "« Allahu akbar », then prostrate: forehead and nose, hands, knees, toes."
+    },
+    "jalsa": {
+      "title": "Sitting",
+      "text": "« Allahu akbar », rise and sit calmly."
+    },
+    "rise": {
+      "title": "Standing",
+      "text": "« Allahu akbar », stand up for the next rak'a."
+    },
+    "tashahhud_middle": {
+      "title": "First tashahhud",
+      "text": "Remain seated and recite the tashahhud, then stand up."
+    },
+    "tashahhud_final": {
+      "title": "Final tashahhud",
+      "text": "Remain seated: tashahhud, then the prayer upon the Prophet."
+    },
+    "salam": {
+      "title": "Salam",
+      "text": "To the right, then to the left. The prayer is complete."
+    }
+  }
+}

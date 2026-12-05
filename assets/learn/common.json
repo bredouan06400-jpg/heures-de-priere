@@ -1,0 +1,150 @@
+{
+  "contentVersion": 1,
+  "reviewed": false,
+  "_comment": "Structure commune à toutes les langues : identifiants, postures, invocations et sources. Les textes traduits sont dans fr.json, ar.json et en.json. Format des sources : quran:<sourate>:<versets>, bukhari:<n>, muslim:<n>, abudawud:<n>, consensus. Numérotation des hadiths : celle de sunnah.com (Fouad Abd al-Baqi pour Muslim). Mettre reviewed à true seulement après relecture par une personne qualifiée.",
+  "recitations": {
+    "bismillah": {
+      "arabic": "بِسْمِ اللَّهِ",
+      "transliteration": "Bismillah",
+      "sources": ["abudawud:101"]
+    },
+    "wudu_shahada": {
+      "arabic": "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+      "transliteration": "Ash-hadu an la ilaha illa Allahu wahdahu la sharika lah, wa ash-hadu anna Muhammadan ʿabduhu wa rasuluh",
+      "sources": ["muslim:234"]
+    },
+    "takbir": {
+      "arabic": "اللَّهُ أَكْبَرُ",
+      "transliteration": "Allahu akbar",
+      "sources": ["bukhari:757", "muslim:397"]
+    },
+    "opening": {
+      "arabic": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلَا إِلَهَ غَيْرُكَ",
+      "transliteration": "Subhanaka Allahumma wa bihamdik, wa tabaraka smuk, wa taʿala jadduk, wa la ilaha ghayruk",
+      "sources": ["abudawud:775"]
+    },
+    "taawwudh": {
+      "arabic": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+      "transliteration": "Aʿudhu billahi mina sh-shaytani r-rajim",
+      "sources": ["quran:16:98"]
+    },
+    "fatiha": {
+      "arabic": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+      "transliteration": "Bismillahi r-rahmani r-rahim. Al-hamdu lillahi rabbi l-ʿalamin. Ar-rahmani r-rahim. Maliki yawmi d-din. Iyyaka naʿbudu wa iyyaka nastaʿin. Ihdina s-sirata l-mustaqim. Sirata lladhina anʿamta ʿalayhim, ghayri l-maghdubi ʿalayhim wa la d-dallin.",
+      "sources": ["quran:1:1-7", "bukhari:756", "muslim:394"]
+    },
+    "ikhlas": {
+      "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+      "transliteration": "Qul huwa Allahu ahad. Allahu s-samad. Lam yalid wa lam yulad. Wa lam yakun lahu kufuwan ahad.",
+      "sources": ["quran:112:1-4"]
+    },
+    "ruku": {
+      "arabic": "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+      "transliteration": "Subhana rabbiya l-ʿadhim",
+      "sources": ["muslim:772"]
+    },
+    "itidal": {
+      "arabic": "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ ۝ رَبَّنَا وَلَكَ الْحَمْدُ",
+      "transliteration": "Samiʿa Allahu liman hamidah. Rabbana wa laka l-hamd.",
+      "sources": ["bukhari:789"]
+    },
+    "sujud": {
+      "arabic": "سُبْحَانَ رَبِّيَ الْأَعْلَى",
+      "transliteration": "Subhana rabbiya l-aʿla",
+      "sources": ["muslim:772"]
+    },
+    "jalsa": {
+      "arabic": "رَبِّ اغْفِرْ لِي",
+      "transliteration": "Rabbi ghfir li",
+      "sources": ["abudawud:874"]
+    },
+    "tashahhud": {
+      "arabic": "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+      "transliteration": "At-tahiyyatu lillahi wa s-salawatu wa t-tayyibat. As-salamu ʿalayka ayyuha n-nabiyyu wa rahmatu Allahi wa barakatuh. As-salamu ʿalayna wa ʿala ʿibadi Allahi s-salihin. Ash-hadu an la ilaha illa Allah, wa ash-hadu anna Muhammadan ʿabduhu wa rasuluh.",
+      "sources": ["bukhari:831", "muslim:402"]
+    },
+    "salawat": {
+      "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+      "transliteration": "Allahumma salli ʿala Muhammadin wa ʿala ali Muhammad, kama sallayta ʿala Ibrahima wa ʿala ali Ibrahim, innaka hamidun majid. Allahumma barik ʿala Muhammadin wa ʿala ali Muhammad, kama barakta ʿala Ibrahima wa ʿala ali Ibrahim, innaka hamidun majid.",
+      "sources": ["bukhari:3370", "muslim:406"]
+    },
+    "salam": {
+      "arabic": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
+      "transliteration": "As-salamu ʿalaykum wa rahmatu Allah",
+      "sources": ["muslim:582"]
+    }
+  },
+  "lessons": [
+    {
+      "id": "before",
+      "icon": "checklist",
+      "steps": [
+        { "id": "before_purity", "posture": "none", "sources": ["muslim:224", "bukhari:135"] },
+        { "id": "before_time", "posture": "none", "sources": ["quran:4:103"] },
+        { "id": "before_clothing", "posture": "none", "sources": ["quran:7:31"] },
+        { "id": "before_qibla", "posture": "none", "sources": ["quran:2:144"] },
+        { "id": "before_intention", "posture": "none", "sources": ["bukhari:1"] }
+      ]
+    },
+    {
+      "id": "wudu",
+      "icon": "water",
+      "steps": [
+        { "id": "wudu_intention", "posture": "none", "recitations": ["bismillah"], "sources": ["bukhari:1", "abudawud:101"] },
+        { "id": "wudu_hands", "posture": "none", "sources": ["bukhari:159", "muslim:226"] },
+        { "id": "wudu_mouth", "posture": "none", "sources": ["bukhari:159", "muslim:226"] },
+        { "id": "wudu_nose", "posture": "none", "sources": ["bukhari:159", "muslim:226"] },
+        { "id": "wudu_face", "posture": "none", "sources": ["quran:5:6", "muslim:226"] },
+        { "id": "wudu_arms", "posture": "none", "sources": ["quran:5:6", "muslim:226"] },
+        { "id": "wudu_head", "posture": "none", "sources": ["quran:5:6", "bukhari:185"] },
+        { "id": "wudu_feet", "posture": "none", "sources": ["quran:5:6", "muslim:226"] },
+        { "id": "wudu_after", "posture": "none", "recitations": ["wudu_shahada"], "sources": ["muslim:234"] }
+      ]
+    },
+    {
+      "id": "prayer",
+      "icon": "prayer",
+      "steps": [
+        { "id": "prayer_takbir", "posture": "takbir", "recitations": ["takbir"], "sources": ["bukhari:757", "bukhari:735", "bukhari:631"] },
+        { "id": "prayer_opening", "posture": "standing", "recitations": ["opening", "taawwudh"], "sources": ["abudawud:775", "quran:16:98"] },
+        { "id": "prayer_fatiha", "posture": "standing", "recitations": ["fatiha"], "sources": ["bukhari:756", "muslim:394"] },
+        { "id": "prayer_surah", "posture": "standing", "recitations": ["ikhlas"], "sources": ["bukhari:776"] },
+        { "id": "prayer_ruku", "posture": "bowing", "recitations": ["takbir", "ruku"], "sources": ["bukhari:757", "muslim:772"] },
+        { "id": "prayer_itidal", "posture": "standing", "recitations": ["itidal"], "sources": ["bukhari:757", "bukhari:789"] },
+        { "id": "prayer_sujud", "posture": "prostrating", "recitations": ["takbir", "sujud"], "sources": ["bukhari:812", "muslim:772"] },
+        { "id": "prayer_jalsa", "posture": "sitting", "recitations": ["takbir", "jalsa"], "sources": ["bukhari:757", "abudawud:874"] },
+        { "id": "prayer_second_sujud", "posture": "prostrating", "recitations": ["takbir", "sujud"], "sources": ["bukhari:757"] },
+        { "id": "prayer_tashahhud", "posture": "sitting", "recitations": ["tashahhud"], "sources": ["bukhari:831", "muslim:402"] },
+        { "id": "prayer_salawat", "posture": "sitting", "recitations": ["salawat"], "sources": ["bukhari:3370", "muslim:406"] },
+        { "id": "prayer_salam", "posture": "salam", "recitations": ["salam"], "sources": ["muslim:582"] }
+      ]
+    },
+    {
+      "id": "rakaat",
+      "icon": "count",
+      "steps": [
+        { "id": "rakaat_overview", "posture": "none", "sources": ["bukhari:350", "consensus"] },
+        { "id": "rakaat_fajr", "posture": "none", "sources": ["consensus"] },
+        { "id": "rakaat_dhuhr", "posture": "none", "sources": ["consensus", "bukhari:776"] },
+        { "id": "rakaat_asr", "posture": "none", "sources": ["consensus"] },
+        { "id": "rakaat_maghrib", "posture": "none", "sources": ["consensus"] },
+        { "id": "rakaat_isha", "posture": "none", "sources": ["consensus"] }
+      ]
+    }
+  ],
+  "guided": {
+    "intention": { "posture": "standing", "sources": ["bukhari:1"] },
+    "takbir": { "posture": "takbir", "recitations": ["takbir"], "sources": ["bukhari:757", "bukhari:735"] },
+    "opening": { "posture": "standing", "recitations": ["opening", "taawwudh"], "sources": ["abudawud:775"] },
+    "fatiha": { "posture": "standing", "recitations": ["fatiha"], "sources": ["bukhari:756", "muslim:394"] },
+    "surah": { "posture": "standing", "recitations": ["ikhlas"], "sources": ["bukhari:776"] },
+    "ruku": { "posture": "bowing", "recitations": ["takbir", "ruku"], "sources": ["bukhari:757", "muslim:772"] },
+    "itidal": { "posture": "standing", "recitations": ["itidal"], "sources": ["bukhari:789"] },
+    "sujud": { "posture": "prostrating", "recitations": ["takbir", "sujud"], "sources": ["bukhari:812", "muslim:772"] },
+    "jalsa": { "posture": "sitting", "recitations": ["takbir", "jalsa"], "sources": ["abudawud:874"] },
+    "rise": { "posture": "standing", "recitations": ["takbir"], "sources": ["bukhari:789"] },
+    "tashahhud_middle": { "posture": "sitting", "recitations": ["tashahhud"], "sources": ["bukhari:831", "muslim:402"] },
+    "tashahhud_final": { "posture": "sitting", "recitations": ["tashahhud", "salawat"], "sources": ["bukhari:831", "bukhari:3370"] },
+    "salam": { "posture": "salam", "recitations": ["salam"], "sources": ["muslim:582"] }
+  }
+}
