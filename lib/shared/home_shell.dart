@@ -104,10 +104,13 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       );
   }
 
-  /// Le navigateur interdit de lancer un son sans toucher : on propose
-  /// l'Adhan avec un bouton.
+  /// Ouverture depuis une notification : on tente de lancer l'Adhan tout de
+  /// suite (accepté si le navigateur garde l'autorisation de son, par exemple
+  /// application déjà ouverte et touchée). Sinon, le navigateur le refuse
+  /// sans toucher : le bandeau propose alors le bouton « Écouter l'Adhan ».
   void _offerAdhan(InAppAlertGateway gateway) {
     if (!mounted) return;
+    unawaited(gateway.playAdhan());
     final l = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
     messenger
