@@ -11,7 +11,7 @@ sans traceur, sans compte.** La position ne quitte jamais le téléphone.
 | 1. Localisation (GPS, pays/ville, favoris, voyage) | ✅ fait, testé |
 | 2. Heures de prière (méthodes, madhab, hautes latitudes, ajustements, calendrier, hégirien) | ✅ fait, testé |
 | 4. Qibla (boussole, déclinaison WMM, calibration, carte de secours) | ✅ fait, testé |
-| 3. Notifications (par prière, sons, rappel, tâche de fond) | ✅ fait, testé (Adhan CC BY-SA fourni ; iOS natif : extrait de 30 s à ajouter) |
+| 3. Notifications (par prière, sons, rappel, tâche de fond) | ✅ fait, testé (Adhan CC BY-SA fourni, extrait de 30 s pour iOS) |
 | Réglages, thèmes, FR/AR/EN avec RTL, accessibilité, confidentialité | ✅ fait |
 | 2. Export PDF du calendrier (FR/AR/EN, partage et impression) | ✅ fait, testé |
 | 5. Apprendre la prière (leçons, prière guidée, invocations, progression) | ✅ fait, testé (contenu à faire relire) |
@@ -153,6 +153,47 @@ flutter build ipa --release
 Ouvrir `ios/Runner.xcworkspace` dans Xcode pour choisir l'équipe de signature
 et l'identifiant du bundle.
 
+## Installer sur iPhone (sans Mac)
+
+Seule l'application iPhone peut prévenir **application fermée**, avec l'Adhan
+(extrait de 30 secondes, limite d'Apple pour un son de notification). Elle est
+compilée automatiquement par GitHub sur un Mac (`.github/workflows/ios.yml`) et
+publiée, non signée, dans la version GitHub
+[« ios-latest »](https://github.com/bredouan06400-jpg/heures-de-priere/releases/tag/ios-latest)
+(fichier `HeuresDePriere.ipa`).
+
+Apple n'autorise l'installation que d'une application signée. Deux possibilités :
+
+**A. Gratuit, avec votre identifiant Apple et Sideloadly (Windows)**
+
+1. Installer **iTunes** et **iCloud** depuis le site d'Apple (les versions
+   « hors Microsoft Store » demandées par Sideloadly), puis **Sideloadly**
+   depuis son site officiel, sideloadly.io.
+2. Télécharger `HeuresDePriere.ipa` depuis la version « ios-latest ».
+3. Brancher l'iPhone au PC en USB, le déverrouiller et toucher « Se fier à cet
+   ordinateur ».
+4. Ouvrir Sideloadly, glisser le fichier `.ipa`, saisir votre identifiant
+   Apple, puis « Start ». Saisissez vous-même le mot de passe et le code de
+   validation Apple dans Sideloadly.
+5. Sur l'iPhone : Réglages › Confidentialité et sécurité › **Mode développeur**
+   › activer (l'iPhone redémarre). Puis Réglages › Général › **VPN et gestion
+   de l'appareil** › votre identifiant Apple › « Faire confiance ».
+6. Ouvrir l'application, choisir la ville, puis la cloche › « Activer les
+   notifications » et accepter la demande d'iOS.
+
+Limites d'un identifiant Apple gratuit : l'application **expire au bout de
+7 jours** (refaire l'étape 4, ou activer le renouvellement automatique de
+Sideloadly avec le PC allumé sur le même Wi-Fi) et 3 applications au plus.
+
+**B. Compte Apple Developer (99 $/an)** : pas d'expiration hebdomadaire,
+installation par TestFlight. Il faut alors ajouter la signature au workflow
+(certificat et profil dans les secrets GitHub).
+
+Les alertes sont programmées à l'avance sur le téléphone (64 au plus, limite
+d'iOS, soit une douzaine de jours) et reprogrammées à chaque ouverture de
+l'application et par la tâche de fond d'iOS. Ouvrir l'application au moins une
+fois par semaine garantit qu'aucune alerte ne manque.
+
 ## Aperçu web (GitHub Pages)
 
 Pour essayer l'application sans rien installer, une version web est publiée
@@ -284,9 +325,9 @@ Un Adhan sous licence libre est fourni et sert de son par défaut :
 Il est copié dans `assets/audio/adhan.mp3` (version web) et
 `android/app/src/main/res/raw/adhan.mp3` (notifications Android). Le crédit est
 affiché dans l'écran Notifications. **iOS natif** : un son de notification est
-limité à 30 secondes et doit être en WAV, CAF ou AIFF ; ajouter un extrait de
-30 s nommé `adhan.wav` dans `ios/Runner/` (étape 3 ci-dessous), sinon iOS joue
-son son par défaut. Le carillon `beep` (`tool/generate_beep.py`) reste
+limité à 30 secondes et doit être en WAV, CAF ou AIFF ; l'extrait de 30 s
+`ios/Runner/adhan.wav` (fondus, mono 22 kHz, même licence) est fourni et déclaré
+dans le projet Xcode. Le carillon `beep` (`tool/generate_beep.py`) reste
 disponible.
 
 Pour ajouter un autre Adhan dont vous avez les droits (licence libre ou
