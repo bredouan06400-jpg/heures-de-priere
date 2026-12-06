@@ -17,6 +17,7 @@ sans traceur, sans compte.** La position ne quitte jamais le téléphone.
 | 5. Apprendre la prière (leçons, prière guidée, invocations, progression) | ✅ fait, testé (contenu à faire relire) |
 | 6. Widget d'écran d'accueil « Prochaine prière » | ✅ Android fait ; iOS : code prêt, cible à ajouter dans Xcode |
 | Aperçu web installable (GitHub Pages) : boussole, carte précise, Adhan appli ouverte, partage par QR code | ✅ fait, testé dans le navigateur (pas sur iPhone réel) |
+| Notifications web application fermée (serveur Cloudflare, Web Push) | ✅ code et tests faits ; à mettre en service (compte Cloudflare) |
 
 ## Architecture
 
@@ -217,13 +218,13 @@ Ce qui fonctionne dans le navigateur (`lib/core/platform/web_preview.dart`) :
   (`InAppAlertGateway`) : le planificateur prépare les mêmes alertes que sur
   mobile, l'application vérifie chaque seconde si une heure est arrivée et
   joue l'Adhan (retard toléré : 2 minutes). Safari n'autorise le son qu'après
-  un toucher : le premier toucher « déverrouille » l'audio. Une page web ne
-  peut pas sonner quand elle est fermée ou en arrière-plan (il faudrait un
-  serveur de notifications push, sans Adhan sur iPhone) : c'est indiqué dans
-  l'écran Notifications.
+  un toucher : le premier toucher « déverrouille » l'audio ;
+- **notifications application fermée** grâce au serveur Cloudflare (voir
+  ci-dessous), avec le son du téléphone : un toucher sur la notification
+  ouvre l'application, qui propose « Écouter l'Adhan ».
 
-Ne fonctionnent pas dans un navigateur : notifications programmées
-application fermée, tâches de fond et widget d'écran d'accueil.
+Ne fonctionnent pas dans un navigateur : Adhan joué application fermée,
+tâches de fond et widget d'écran d'accueil.
 
 La base des villes est ouverte avec SQLite compilé en WebAssembly
 (`web/sqlite3.wasm` et `web/sqflite_sw.js`, générés par
@@ -248,6 +249,53 @@ Essai local :
 flutter build web
 # puis servir build/web avec n'importe quel serveur de fichiers statiques
 ```
+
+## Notifications application fermée (serveur Cloudflare)
+
+Une page web ne peut pas programmer d'alerte : quand elle est fermée, seul un
+serveur peut réveiller le téléphone (Web Push). Le serveur
+`server/push-worker/` tourne sur Cloudflare Workers (offre gratuite) :
+
+- l'application calcule elle-même les horaires et envoie au serveur la liste
+  de ses prochaines alertes (heure, titre, texte) : **aucune position**,
+  aucun compte, aucun cookie ; l'abonnement est identifié par une empreinte
+  SHA-256 de son adresse de push ;
+- base D1 (SQLite) : `migrations/0001_init.sql` ;
+- une tâche planifiée chaque minute envoie les alertes dues (jusqu'30 s en
+  avance, jamais plus de 5 min en retard) et supprime les abonnements
+  expirés (réponse 404/410 du service de push) ;
+- Web Push écrit sans dépendance avec WebCrypto (`src/webpush.js`) : signature
+  VAPID (RFC 8292) et chiffrement `aes128gcm` (RFC 8291), vérifié avec le
+  vecteur de test officiel de la RFC (`deno test test/`) ;
+- seules les adresses des services de push des navigateurs (Apple, Google,
+  Mozilla, Microsoft) sont acceptées, 200 alertes au plus par appareil.
+
+Sur iPhone, il faut iOS 16.4 ou plus récent et l'application **ajoutée à
+l'écran d'accueil**, puis ouverte depuis son icône. Le son est celui du
+téléphone : iOS ne permet pas de jouer l'Adhan depuis une notification web.
+
+### Mise en service (une seule fois)
+
+1. Créer un compte gratuit sur https://dash.cloudflare.com, puis ouvrir
+   **Workers & Pages** une fois (cela crée l'adresse `….workers.dev`).
+2. **Mon profil → Jetons d'API → Créer un jeton**, modèle « Modifier les
+   Workers Cloudflare », en ajoutant l'autorisation **Compte → D1 →
+   Modifier**. Copier le jeton.
+3. Noter l'**identifiant du compte** (page d'accueil de Workers & Pages,
+   colonne de droite).
+4. Sur GitHub : **Settings → Secrets and variables → Actions → New repository
+   secret** : `CLOUDFLARE_API_TOKEN` (le jeton) et `CLOUDFLARE_ACCOUNT_ID`.
+5. Onglet **Actions → Serveur de notifications → Run workflow**. Le
+   workflow (`.github/workflows/push-server.yml`) teste le serveur, crée la
+   base D1, déploie le Worker et génère la clé VAPID directement dans les
+   secrets Cloudflare. Le résumé de l'exécution affiche l'adresse du serveur.
+6. Enregistrer cette adresse dans la **variable** de dépôt `PUSH_SERVER_URL`
+   (même page, onglet « Variables »), puis relancer « Aperçu web » : la
+   version web l'utilise (`--dart-define=PUSH_SERVER_URL=…`). Sans cette
+   variable, l'application garde les alertes « application ouverte ».
+
+Sur le téléphone : Réglages → Notifications et Adhan → « Notifications
+application fermée » → **Activer**.
 
 ## Tests
 
@@ -419,7 +467,10 @@ incrémenter `contentVersion`, puis lancer `flutter test`.
 
 ## Confidentialité
 
-Pas de publicité, pas de traceur, pas de serveur. La seule connexion réseau
-possible est le téléchargement des tuiles OpenStreetMap quand l'utilisateur
-ouvre la carte de la Qibla. La politique complète est intégrée à l'application
+Pas de publicité, pas de traceur. Les applications Android et iPhone
+n'utilisent aucun serveur : la seule connexion réseau possible est le
+téléchargement des tuiles OpenStreetMap quand l'utilisateur ouvre la carte de
+la Qibla. La version web, si l'utilisateur active les notifications
+application fermée, envoie au serveur Cloudflare uniquement l'heure, le titre
+et le texte de ses prochaines alertes (jamais sa position). La politique complète est intégrée à l'application
 (Réglages → Politique de confidentialité).

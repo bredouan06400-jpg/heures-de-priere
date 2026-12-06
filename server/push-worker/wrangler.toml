@@ -1,0 +1,20 @@
+# Serveur de notifications de « Heures de prière ».
+# Déployé automatiquement par .github/workflows/push-server.yml.
+name = "heures-de-priere-push"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+[triggers]
+# Chaque minute : envoi des alertes de prière arrivées à échéance.
+crons = ["* * * * *"]
+
+[vars]
+ALLOWED_ORIGINS = "https://bredouan06400-jpg.github.io,http://localhost:8765"
+VAPID_SUBJECT = "https://bredouan06400-jpg.github.io/heures-de-priere/"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "heures-de-priere-push"
+# Remplacé par le workflow de déploiement.
+database_id = "__D1_DATABASE_ID__"
+migrations_dir = "migrations"

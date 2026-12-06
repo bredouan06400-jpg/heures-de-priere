@@ -466,7 +466,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicyBody =>
-      'This app contains no ads and no trackers, and requires no account.\n\n• Location: used only on your phone to calculate prayer times and the Qibla direction. It is never sent to our servers (the app has none).\n• Stored data: your settings and favourite cities stay on the device. Uninstalling the app deletes them.\n• Qibla map: if you open it, map images are downloaded from OpenStreetMap servers, which therefore receive the area displayed and your IP address, like any website.\n• No other Internet connection is needed: times, cities and compass work offline.';
+      'This app contains no ads and no trackers, and requires no account.\n\n• Location: used only on your phone to calculate prayer times and the Qibla direction. It is never sent to any server.\n• Stored data: your settings and favourite cities stay on the device. Uninstalling the app deletes them.\n• Qibla map: if you open it, map images are downloaded from OpenStreetMap servers, which therefore receive the area displayed and your IP address, like any website.\n• Web version, notifications when the app is closed: if you enable them, the time, title and text of your upcoming alerts are sent to our notification server (Cloudflare), with your browser\'s push address. Never your location. Turning notifications off empties this list.\n• No other Internet connection is needed: times, cities and compass work offline.';
 
   @override
   String notifPrayerBody(String prayer, String place) {
@@ -804,9 +804,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsWebInfo =>
-      'Web version: at prayer time, the Adhan and the alert only play while the app is open on screen. When closed or in the background nothing plays: this is a browser limitation, especially on iPhone. Tap the screen once after opening to allow sound.';
+      'Web version: while the app is open, the Adhan plays at prayer time (tap the screen once after opening to allow sound). When the app is closed, a notification arrives with the phone’s sound if “app closed” notifications are enabled above; tap it to hear the Adhan.';
 
   @override
   String get notificationsEnableSubtitleWeb =>
-      'Adhan and alert at each prayer time, while the app is open on screen.';
+      'Adhan at each prayer time, and a notification even when the app is closed.';
+
+  @override
+  String get pushTitle => 'Notifications when the app is closed';
+
+  @override
+  String get pushActive =>
+      'Enabled on this device: a notification arrives at each prayer time, even when the app is closed.';
+
+  @override
+  String get pushInactive => 'Not enabled on this device yet.';
+
+  @override
+  String get pushNeedsHomeScreen =>
+      'On iPhone: first add the app to the Home Screen (Share button → “Add to Home Screen”, iOS 16.4 or later), then open it from its icon.';
+
+  @override
+  String get pushDenied =>
+      'Notifications blocked: allow them in the phone settings (Settings → Notifications → Prière).';
+
+  @override
+  String get pushUnsupported =>
+      'This browser does not support notifications when the app is closed.';
+
+  @override
+  String get pushNotConfigured =>
+      'Notification server not installed yet: alerts only play while the app is open.';
+
+  @override
+  String get pushError =>
+      'Notification server unreachable. Check your connection and try again.';
+
+  @override
+  String get pushEnable => 'Enable';
+
+  @override
+  String get pushRetry => 'Retry';
+
+  @override
+  String get adhanOffer => 'It is time for prayer.';
+
+  @override
+  String get adhanPlay => 'Play the Adhan';
 }

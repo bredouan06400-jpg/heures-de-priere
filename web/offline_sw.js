@@ -59,3 +59,42 @@ async function cacheFirst(request) {
   if (response.ok || response.type === 'opaque') cache.put(request, response.clone());
   return response;
 }
+
+// Notifications « application fermée » envoyées par le serveur de
+// notifications (Web Push). Le navigateur ne peut jouer que le son du
+// téléphone : un toucher sur la notification ouvre l'application, qui
+// propose alors d'écouter l'Adhan.
+self.addEventListener('push', (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (e) {
+    data = { title: event.data ? event.data.text() : '' };
+  }
+  event.waitUntil(
+    self.registration.showNotification(data.title || 'Heures de prière', {
+      body: data.body || '',
+      icon: 'icons/Icon-192.png',
+      badge: 'icons/Icon-192.png',
+      tag: 'prayer',
+      renotify: true,
+      timestamp: data.t || Date.now(),
+      data: { t: data.t },
+    }),
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const client of clients) {
+      if ('focus' in client) {
+        await client.focus();
+        client.postMessage('play-adhan');
+        return;
+      }
+    }
+    await self.clients.openWindow('./?adhan=1');
+  })());
+});

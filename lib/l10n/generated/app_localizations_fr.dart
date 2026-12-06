@@ -466,7 +466,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyPolicyBody =>
-      'Cette application ne contient ni publicité ni traceur, et ne crée aucun compte.\n\n• Position : utilisée uniquement sur votre téléphone pour calculer les horaires et la direction de la Qibla. Elle n\'est jamais envoyée à nos serveurs (l\'application n\'en a pas).\n• Données enregistrées : vos réglages et vos villes favorites restent sur l\'appareil. Désinstaller l\'application les supprime.\n• Carte de la Qibla : si vous l\'ouvrez, les images de la carte sont téléchargées depuis les serveurs d\'OpenStreetMap, qui reçoivent donc la zone affichée et votre adresse IP, comme pour tout site web.\n• Aucune autre connexion à Internet n\'est nécessaire : horaires, villes et boussole fonctionnent hors ligne.';
+      'Cette application ne contient ni publicité ni traceur, et ne crée aucun compte.\n\n• Position : utilisée uniquement sur votre téléphone pour calculer les horaires et la direction de la Qibla. Elle n\'est jamais envoyée à un serveur.\n• Données enregistrées : vos réglages et vos villes favorites restent sur l\'appareil. Désinstaller l\'application les supprime.\n• Carte de la Qibla : si vous l\'ouvrez, les images de la carte sont téléchargées depuis les serveurs d\'OpenStreetMap, qui reçoivent donc la zone affichée et votre adresse IP, comme pour tout site web.\n• Version web, notifications application fermée : si vous les activez, l\'heure, le titre et le texte de vos prochaines alertes sont envoyés à notre serveur de notifications (Cloudflare), avec l\'adresse de notification de votre navigateur. Jamais votre position. Désactiver les notifications vide cette liste.\n• Aucune autre connexion à Internet n\'est nécessaire : horaires, villes et boussole fonctionnent hors ligne.';
 
   @override
   String notifPrayerBody(String prayer, String place) {
@@ -804,9 +804,51 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get notificationsWebInfo =>
-      'Version web : à l’heure de la prière, l’Adhan et l’alerte se déclenchent seulement si l’application est ouverte à l’écran. Fermée ou en arrière-plan, rien ne sonne : c’est une limite des navigateurs, en particulier sur iPhone. Touchez l’écran une fois après l’ouverture pour autoriser le son.';
+      'Version web : application ouverte, l’Adhan se joue à l’heure de la prière (touchez l’écran une fois après l’ouverture pour autoriser le son). Application fermée, une notification arrive avec le son du téléphone si les notifications « application fermée » sont activées ci-dessus ; touchez-la pour écouter l’Adhan.';
 
   @override
   String get notificationsEnableSubtitleWeb =>
-      'Adhan et alerte à l’heure de chaque prière, quand l’application est ouverte à l’écran.';
+      'Adhan à l’heure de chaque prière, et notification même application fermée.';
+
+  @override
+  String get pushTitle => 'Notifications application fermée';
+
+  @override
+  String get pushActive =>
+      'Activées sur cet appareil : une notification arrive à l’heure de chaque prière, même application fermée.';
+
+  @override
+  String get pushInactive => 'Pas encore activées sur cet appareil.';
+
+  @override
+  String get pushNeedsHomeScreen =>
+      'Sur iPhone : ajoutez d’abord l’application à l’écran d’accueil (bouton Partager → « Sur l’écran d’accueil », iOS 16.4 ou plus), puis ouvrez-la depuis son icône.';
+
+  @override
+  String get pushDenied =>
+      'Notifications refusées : autorisez-les dans les réglages du téléphone (Réglages → Notifications → Prière).';
+
+  @override
+  String get pushUnsupported =>
+      'Ce navigateur ne permet pas les notifications application fermée.';
+
+  @override
+  String get pushNotConfigured =>
+      'Serveur de notifications pas encore installé : les alertes sonnent seulement application ouverte.';
+
+  @override
+  String get pushError =>
+      'Serveur de notifications injoignable. Vérifiez la connexion puis réessayez.';
+
+  @override
+  String get pushEnable => 'Activer';
+
+  @override
+  String get pushRetry => 'Réessayer';
+
+  @override
+  String get adhanOffer => 'C’est l’heure de la prière.';
+
+  @override
+  String get adhanPlay => 'Écouter l’Adhan';
 }

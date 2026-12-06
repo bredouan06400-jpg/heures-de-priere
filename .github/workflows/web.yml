@@ -32,8 +32,9 @@ jobs:
       - name: Tests
         run: flutter test
       - name: Compilation web
-        # Le site est servi sous https://<compte>.github.io/<dépôt>/
-        run: flutter build web --release --no-wasm-dry-run --base-href "/${{ github.event.repository.name }}/"
+        # Le site est servi sous https://<compte>.github.io/<dépôt>/ ;
+        # PUSH_SERVER_URL : serveur de notifications (vide = alertes appli ouverte).
+        run: flutter build web --release --no-wasm-dry-run --base-href "/${{ github.event.repository.name }}/" --dart-define=PUSH_SERVER_URL=${{ vars.PUSH_SERVER_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web

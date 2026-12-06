@@ -27,6 +27,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   int _index = 0;
   late final AppLifecycleListener _lifecycle;
   StreamSubscription<AlertRequest>? _alerts;
+  StreamSubscription<void>? _openedFromNotification;
 
   @override
   void initState() {
@@ -50,6 +51,12 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     final gateway = ref.read(notificationGatewayProvider);
     if (gateway is InAppAlertGateway) {
       _alerts = gateway.fired.listen((a) => _showAlert(gateway, a));
+      // Ouverture par un toucher sur une notification « application fermée ».
+      _openedFromNotification = gateway.openedFromNotification.listen(
+        (_) => WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _offerAdhan(gateway),
+        ),
+      );
     }
     // Même chose pour le widget d'écran d'accueil.
     ref.listenManual(
@@ -97,9 +104,40 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       );
   }
 
+  /// Le navigateur interdit de lancer un son sans toucher : on propose
+  /// l'Adhan avec un bouton.
+  void _offerAdhan(InAppAlertGateway gateway) {
+    if (!mounted) return;
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    messenger
+      ..hideCurrentMaterialBanner()
+      ..showMaterialBanner(
+        MaterialBanner(
+          leading: const Icon(Icons.mosque_outlined),
+          content: Text(l.adhanOffer),
+          actions: [
+            TextButton(
+              onPressed: () {
+                gateway.stopSound();
+                messenger.hideCurrentMaterialBanner();
+              },
+              child: Text(l.alertStop),
+            ),
+            FilledButton.icon(
+              onPressed: () => unawaited(gateway.playAdhan()),
+              icon: const Icon(Icons.play_arrow),
+              label: Text(l.adhanPlay),
+            ),
+          ],
+        ),
+      );
+  }
+
   @override
   void dispose() {
     _alerts?.cancel();
+    _openedFromNotification?.cancel();
     _lifecycle.dispose();
     super.dispose();
   }

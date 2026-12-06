@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../domain/notification_settings.dart';
 import 'notification_gateway.dart';
+import 'push_client.dart';
 
 /// Lecture des sons et notifications système, côté plateforme (navigateur).
 abstract class AlertPlayer {
@@ -30,6 +31,7 @@ abstract class AlertPlayer {
 class InAppAlertGateway implements NotificationGateway {
   InAppAlertGateway(
     this._player, {
+    this.push,
     DateTime Function()? now,
     this.tick = const Duration(seconds: 1),
   }) : _now = now ?? DateTime.now;
@@ -38,6 +40,11 @@ class InAppAlertGateway implements NotificationGateway {
   static const lateLimit = Duration(minutes: 2);
 
   final AlertPlayer _player;
+
+  /// Notifications « application fermée » (null : non configurées).
+  final PushClient? push;
+  Future<void> _pushChain = Future.value();
+  PushStatus? _lastPushStatus;
   final DateTime Function() _now;
   final Duration tick;
 
@@ -60,7 +67,52 @@ class InAppAlertGateway implements NotificationGateway {
     ];
     _timer ??= Timer.periodic(tick, (_) => check());
     check();
+    unawaited(_syncPush());
   }
+
+  /// Envoie la liste à jour au serveur (une requête à la fois, dans l'ordre).
+  Future<PushStatus?> _syncPush() {
+    final client = push;
+    if (client == null) return Future.value();
+    final done = _pushChain.then((_) async {
+      final alerts = [
+        for (final a in _pending)
+          PushAlert(at: a.when!, title: a.title, body: a.body),
+      ];
+      return _lastPushStatus = await client.sync(alerts);
+    });
+    _pushChain = done.then((_) {}, onError: (Object _) {});
+    return done;
+  }
+
+  /// État des notifications « application fermée ».
+  Future<PushStatus> pushStatus() async {
+    final client = push;
+    if (client == null) return PushStatus.notConfigured;
+    final status = await client.status();
+    // Le serveur était injoignable lors du dernier envoi.
+    if (status == PushStatus.active && _lastPushStatus == PushStatus.error) {
+      return PushStatus.error;
+    }
+    return status;
+  }
+
+  /// Active les notifications « application fermée » (depuis un toucher),
+  /// puis envoie les alertes déjà prévues.
+  Future<PushStatus> enablePush() async {
+    final client = push;
+    if (client == null) return PushStatus.notConfigured;
+    final status = await client.subscribe();
+    if (status != PushStatus.active) return status;
+    return await _syncPush() ?? status;
+  }
+
+  /// Ouvertures depuis une notification (proposer l'Adhan).
+  Stream<void> get openedFromNotification =>
+      push?.openedFromNotification ?? const Stream.empty();
+
+  /// Joue l'Adhan (bouton « Écouter l'Adhan »).
+  Future<void> playAdhan() => _player.play(AlertSounds.adhan);
 
   /// Déclenche les alertes dont l'heure vient d'arriver (une seule fois).
   @visibleForTesting
@@ -90,6 +142,8 @@ class InAppAlertGateway implements NotificationGateway {
   Future<void> cancelAll() async {
     _pending = const [];
     _player.stop();
+    // L'abonnement est gardé : le serveur reçoit simplement une liste vide.
+    unawaited(_syncPush());
   }
 
   /// Arrête l'Adhan en cours (bouton « Arrêter »).
@@ -114,7 +168,12 @@ class InAppAlertGateway implements NotificationGateway {
   @override
   Future<bool> requestNotifications() async {
     try {
-      await _player.requestSystemNotifications();
+      if (push != null) {
+        // Autorisation et abonnement en une fois (même toucher).
+        await enablePush();
+      } else {
+        await _player.requestSystemNotifications();
+      }
     } on Object {
       // Facultatif : l'alerte dans l'application fonctionne sans.
     }

@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:heures_de_priere/features/notifications/data/in_app_alert_gateway.dart';
 import 'package:heures_de_priere/features/notifications/data/notification_gateway.dart';
+import 'package:heures_de_priere/features/notifications/data/push_client.dart';
 import 'package:heures_de_priere/features/notifications/domain/notification_settings.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
@@ -102,4 +105,102 @@ void main() {
     expect(AlertSounds.defaultSound.id, 'adhan');
     expect(AlertSounds.available.first.isAdhan, isTrue);
   });
+
+  group('Notifications application fermée (serveur)', () {
+    late _FakePush push;
+
+    setUp(() {
+      push = _FakePush();
+      addTearDown(push.opened.close);
+      gateway = InAppAlertGateway(
+        player,
+        push: push,
+        now: () => now,
+        tick: const Duration(days: 1),
+      );
+    });
+
+    test('Les alertes prévues sont envoyées au serveur', () async {
+      final when = DateTime.utc(2026, 12, 5, 12, 40);
+      await gateway.replaceAll([alert(1, when)]);
+      await pumpEventQueue();
+      expect(push.synced.last, hasLength(1));
+      final sent = push.synced.last.single.toJson();
+      expect(sent['t'], when.millisecondsSinceEpoch);
+      expect(sent['title'], 'Dhohr');
+      expect(sent['body'], 'Heure de la prière');
+    });
+
+    test('Désactiver garde l’abonnement mais vide la liste', () async {
+      await gateway.replaceAll([alert(1, DateTime.utc(2026, 12, 5, 13))]);
+      await gateway.cancelAll();
+      await pumpEventQueue();
+      expect(push.synced.last, isEmpty);
+    });
+
+    test('Activer abonne l’appareil puis envoie les alertes', () async {
+      push.state = PushStatus.inactive;
+      await gateway.replaceAll([alert(1, DateTime.utc(2026, 12, 5, 13))]);
+      await pumpEventQueue();
+      final before = push.synced.length;
+      expect(await gateway.requestNotifications(), isTrue);
+      expect(push.subscribed, 1);
+      expect(push.synced.length, before + 1);
+      expect(await gateway.pushStatus(), PushStatus.active);
+    });
+
+    test('Serveur injoignable : état « erreur » affiché', () async {
+      push.failSync = true;
+      await gateway.replaceAll([alert(1, DateTime.utc(2026, 12, 5, 13))]);
+      await pumpEventQueue();
+      expect(await gateway.pushStatus(), PushStatus.error);
+    });
+
+    test('Sans serveur configuré', () async {
+      final plain = InAppAlertGateway(player);
+      expect(await plain.pushStatus(), PushStatus.notConfigured);
+      expect(await plain.enablePush(), PushStatus.notConfigured);
+      plain.dispose();
+    });
+
+    test('Ouverture depuis une notification : l’Adhan est proposé', () async {
+      final opened = <void>[];
+      gateway.openedFromNotification.listen(opened.add);
+      push.opened.add(null);
+      await pumpEventQueue();
+      expect(opened, hasLength(1));
+      await gateway.playAdhan();
+      expect(player.played, ['adhan']);
+    });
+  });
+}
+
+/// Client push factice.
+class _FakePush implements PushClient {
+  PushStatus state = PushStatus.active;
+  bool failSync = false;
+  int subscribed = 0;
+  final synced = <List<PushAlert>>[];
+  // Fermé par addTearDown dans le groupe de tests.
+  // ignore: close_sinks
+  final opened = StreamController<void>.broadcast();
+
+  @override
+  Future<PushStatus> status() async => state;
+
+  @override
+  Future<PushStatus> subscribe() async {
+    subscribed++;
+    return state = PushStatus.active;
+  }
+
+  @override
+  Future<PushStatus> sync(List<PushAlert> alerts) async {
+    synced.add(alerts);
+    if (failSync) return PushStatus.error;
+    return state == PushStatus.active ? PushStatus.active : state;
+  }
+
+  @override
+  Stream<void> get openedFromNotification => opened.stream;
 }

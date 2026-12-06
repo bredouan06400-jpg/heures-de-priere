@@ -913,7 +913,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyPolicyBody.
   ///
   /// In fr, this message translates to:
-  /// **'Cette application ne contient ni publicité ni traceur, et ne crée aucun compte.\n\n• Position : utilisée uniquement sur votre téléphone pour calculer les horaires et la direction de la Qibla. Elle n\'est jamais envoyée à nos serveurs (l\'application n\'en a pas).\n• Données enregistrées : vos réglages et vos villes favorites restent sur l\'appareil. Désinstaller l\'application les supprime.\n• Carte de la Qibla : si vous l\'ouvrez, les images de la carte sont téléchargées depuis les serveurs d\'OpenStreetMap, qui reçoivent donc la zone affichée et votre adresse IP, comme pour tout site web.\n• Aucune autre connexion à Internet n\'est nécessaire : horaires, villes et boussole fonctionnent hors ligne.'**
+  /// **'Cette application ne contient ni publicité ni traceur, et ne crée aucun compte.\n\n• Position : utilisée uniquement sur votre téléphone pour calculer les horaires et la direction de la Qibla. Elle n\'est jamais envoyée à un serveur.\n• Données enregistrées : vos réglages et vos villes favorites restent sur l\'appareil. Désinstaller l\'application les supprime.\n• Carte de la Qibla : si vous l\'ouvrez, les images de la carte sont téléchargées depuis les serveurs d\'OpenStreetMap, qui reçoivent donc la zone affichée et votre adresse IP, comme pour tout site web.\n• Version web, notifications application fermée : si vous les activez, l\'heure, le titre et le texte de vos prochaines alertes sont envoyés à notre serveur de notifications (Cloudflare), avec l\'adresse de notification de votre navigateur. Jamais votre position. Désactiver les notifications vide cette liste.\n• Aucune autre connexion à Internet n\'est nécessaire : horaires, villes et boussole fonctionnent hors ligne.'**
   String get privacyPolicyBody;
 
   /// No description provided for @notifPrayerBody.
@@ -1483,14 +1483,86 @@ abstract class AppLocalizations {
   /// No description provided for @notificationsWebInfo.
   ///
   /// In fr, this message translates to:
-  /// **'Version web : à l’heure de la prière, l’Adhan et l’alerte se déclenchent seulement si l’application est ouverte à l’écran. Fermée ou en arrière-plan, rien ne sonne : c’est une limite des navigateurs, en particulier sur iPhone. Touchez l’écran une fois après l’ouverture pour autoriser le son.'**
+  /// **'Version web : application ouverte, l’Adhan se joue à l’heure de la prière (touchez l’écran une fois après l’ouverture pour autoriser le son). Application fermée, une notification arrive avec le son du téléphone si les notifications « application fermée » sont activées ci-dessus ; touchez-la pour écouter l’Adhan.'**
   String get notificationsWebInfo;
 
   /// No description provided for @notificationsEnableSubtitleWeb.
   ///
   /// In fr, this message translates to:
-  /// **'Adhan et alerte à l’heure de chaque prière, quand l’application est ouverte à l’écran.'**
+  /// **'Adhan à l’heure de chaque prière, et notification même application fermée.'**
   String get notificationsEnableSubtitleWeb;
+
+  /// No description provided for @pushTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications application fermée'**
+  String get pushTitle;
+
+  /// No description provided for @pushActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activées sur cet appareil : une notification arrive à l’heure de chaque prière, même application fermée.'**
+  String get pushActive;
+
+  /// No description provided for @pushInactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore activées sur cet appareil.'**
+  String get pushInactive;
+
+  /// No description provided for @pushNeedsHomeScreen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur iPhone : ajoutez d’abord l’application à l’écran d’accueil (bouton Partager → « Sur l’écran d’accueil », iOS 16.4 ou plus), puis ouvrez-la depuis son icône.'**
+  String get pushNeedsHomeScreen;
+
+  /// No description provided for @pushDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications refusées : autorisez-les dans les réglages du téléphone (Réglages → Notifications → Prière).'**
+  String get pushDenied;
+
+  /// No description provided for @pushUnsupported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce navigateur ne permet pas les notifications application fermée.'**
+  String get pushUnsupported;
+
+  /// No description provided for @pushNotConfigured.
+  ///
+  /// In fr, this message translates to:
+  /// **'Serveur de notifications pas encore installé : les alertes sonnent seulement application ouverte.'**
+  String get pushNotConfigured;
+
+  /// No description provided for @pushError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Serveur de notifications injoignable. Vérifiez la connexion puis réessayez.'**
+  String get pushError;
+
+  /// No description provided for @pushEnable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer'**
+  String get pushEnable;
+
+  /// No description provided for @pushRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get pushRetry;
+
+  /// No description provided for @adhanOffer.
+  ///
+  /// In fr, this message translates to:
+  /// **'C’est l’heure de la prière.'**
+  String get adhanOffer;
+
+  /// No description provided for @adhanPlay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écouter l’Adhan'**
+  String get adhanPlay;
 }
 
 class _AppLocalizationsDelegate

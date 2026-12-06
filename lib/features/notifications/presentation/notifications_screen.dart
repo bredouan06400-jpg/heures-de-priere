@@ -6,7 +6,9 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/l10n_extensions.dart';
 import '../../prayer_times/domain/prayer_settings.dart';
 import '../application/notification_controller.dart';
+import '../data/in_app_alert_gateway.dart';
 import '../data/notification_gateway.dart';
+import '../data/push_client.dart';
 import '../domain/notification_settings.dart';
 
 extension AlertSoundL10n on AlertSound {
@@ -33,6 +35,10 @@ class NotificationsScreen extends ConsumerStatefulWidget {
 
 class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   NotificationPermissions? _permissions;
+
+  /// Version web : état des notifications « application fermée ».
+  PushStatus? _push;
+  bool _enablingPush = false;
   late final AppLifecycleListener _lifecycle;
 
   @override
@@ -54,7 +60,16 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   Future<void> _refreshPermissions() async {
     try {
       final p = await _gateway.permissions();
-      if (mounted) setState(() => _permissions = p);
+      final gateway = _gateway;
+      final push = gateway is InAppAlertGateway
+          ? await gateway.pushStatus()
+          : null;
+      if (mounted) {
+        setState(() {
+          _permissions = p;
+          _push = push;
+        });
+      }
     } on Object {
       // Plateforme sans notifications (tests, bureau) : rien à afficher.
     }
@@ -70,6 +85,20 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     }
     await ctrl.update((s) => s.copyWith(masterEnabled: value));
     await _refreshPermissions();
+  }
+
+  /// Bouton « Activer » des notifications application fermée.
+  Future<void> _enablePush() async {
+    final gateway = _gateway;
+    if (gateway is! InAppAlertGateway) return;
+    setState(() => _enablingPush = true);
+    final status = await gateway.enablePush();
+    if (mounted) {
+      setState(() {
+        _push = status;
+        _enablingPush = false;
+      });
+    }
   }
 
   Future<void> _testSound(PrayerName prayer) async {
@@ -176,6 +205,13 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                 onAllow: _gateway.requestDndAccess,
               ),
           ],
+
+          if (settings.masterEnabled && _push != null)
+            _PushTile(
+              status: _push!,
+              busy: _enablingPush,
+              onEnable: _enablePush,
+            ),
 
           if (settings.masterEnabled) ...[
             if (!hasAdhan)
@@ -313,6 +349,83 @@ class _PrayerNotificationTile extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// Notifications « application fermée » (version web, via le serveur).
+class _PushTile extends StatelessWidget {
+  const _PushTile({
+    required this.status,
+    required this.busy,
+    required this.onEnable,
+  });
+
+  final PushStatus status;
+  final bool busy;
+  final Future<void> Function() onEnable;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final (icon, text, color) = switch (status) {
+      PushStatus.active => (
+        Icons.notifications_active,
+        l.pushActive,
+        scheme.primary,
+      ),
+      PushStatus.inactive => (
+        Icons.notifications_off_outlined,
+        l.pushInactive,
+        scheme.onSurfaceVariant,
+      ),
+      PushStatus.needsHomeScreen => (
+        Icons.add_to_home_screen,
+        l.pushNeedsHomeScreen,
+        scheme.tertiary,
+      ),
+      PushStatus.denied => (
+        Icons.block,
+        l.pushDenied,
+        scheme.error,
+      ),
+      PushStatus.unsupported => (
+        Icons.info_outline,
+        l.pushUnsupported,
+        scheme.onSurfaceVariant,
+      ),
+      PushStatus.notConfigured => (
+        Icons.info_outline,
+        l.pushNotConfigured,
+        scheme.onSurfaceVariant,
+      ),
+      PushStatus.error => (
+        Icons.cloud_off,
+        l.pushError,
+        scheme.error,
+      ),
+    };
+    final canEnable =
+        status == PushStatus.inactive || status == PushStatus.error;
+    return ListTile(
+      leading: Icon(icon, color: color),
+      title: Text(l.pushTitle),
+      subtitle: Text(text),
+      isThreeLine: true,
+      trailing: canEnable
+          ? (busy
+                ? const SizedBox.square(
+                    dimension: 24,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : FilledButton(
+                    onPressed: onEnable,
+                    child: Text(
+                      status == PushStatus.error ? l.pushRetry : l.pushEnable,
+                    ),
+                  ))
+          : null,
     );
   }
 }
