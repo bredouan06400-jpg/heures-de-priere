@@ -1,0 +1,54 @@
+# Application iPhone : compilation sur un Mac de GitHub (gratuit pour un dépôt
+# public), sans signature. Le fichier .ipa produit est publié dans la version
+# GitHub « ios-latest » ; il se signe et s'installe ensuite depuis un PC avec
+# un identifiant Apple (Sideloadly), voir le README « Installer sur iPhone ».
+name: Application iPhone
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'web/**'
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.0
+          cache: true
+      - run: flutter pub get
+      - name: Compilation iOS (sans signature)
+        run: flutter build ios --release --no-codesign
+      - name: Paquet .ipa
+        run: |
+          mkdir -p dist/Payload
+          cp -R build/ios/iphoneos/Runner.app dist/Payload/
+          cd dist && zip -qry HeuresDePriere.ipa Payload
+          ls -lh HeuresDePriere.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HeuresDePriere-ipa
+          path: dist/HeuresDePriere.ipa
+      - name: Publication dans la version « ios-latest »
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view ios-latest >/dev/null 2>&1 || gh release create ios-latest \
+            --title "Application iPhone (dernière version)" \
+            --notes "Fichier .ipa non signé, compilé automatiquement. À installer avec Sideloadly et votre identifiant Apple : voir le README, « Installer sur iPhone »." \
+            --prerelease
+          gh release upload ios-latest dist/HeuresDePriere.ipa --clobber

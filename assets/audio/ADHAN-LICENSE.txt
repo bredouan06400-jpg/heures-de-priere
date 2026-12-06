@@ -9,3 +9,10 @@ Fichier utilisé sans modification (également copié dans
 android/app/src/main/res/raw/adhan.mp3 pour les notifications Android).
 Toute version modifiée de cet enregistrement doit être diffusée sous la même
 licence, avec le même crédit.
+
+ios/Runner/adhan.wav — œuvre dérivée, sous la même licence CC BY-SA 4.0 :
+extrait des 30 premières secondes (limite d'Apple pour un son de
+notification), converti en WAV mono 22 050 Hz, avec un fondu d'entrée de
+0,3 s et un fondu de sortie de 2,5 s. Même crédit : Atcovi, Wikimedia Commons.
+Commande utilisée :
+  ffmpeg -i assets/audio/adhan.mp3 -t 30 -af "afade=t=in:st=0:d=0.3,afade=t=out:st=27.5:d=2.5" -ac 1 -ar 22050 -c:a pcm_s16le ios/Runner/adhan.wav
