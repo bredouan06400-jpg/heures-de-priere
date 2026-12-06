@@ -152,8 +152,11 @@ jobs:
         if: steps.check.outputs.ready == 'true'
         run: |
           URL="${{ steps.deploy.outputs.url }}"
-          sleep 5
-          curl -fsS "$URL/vapid-public-key"
+          # Une nouvelle adresse workers.dev attend quelques minutes son certificat.
+          for i in $(seq 1 20); do
+            curl -fsS "$URL/vapid-public-key" && break
+            sleep 30
+          done
           {
             echo "### Serveur de notifications déployé"
             echo ""

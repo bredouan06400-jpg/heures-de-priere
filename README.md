@@ -17,7 +17,7 @@ sans traceur, sans compte.** La position ne quitte jamais le téléphone.
 | 5. Apprendre la prière (leçons, prière guidée, invocations, progression) | ✅ fait, testé (contenu à faire relire) |
 | 6. Widget d'écran d'accueil « Prochaine prière » | ✅ Android fait ; iOS : code prêt, cible à ajouter dans Xcode |
 | Aperçu web installable (GitHub Pages) : boussole, carte précise, Adhan appli ouverte, partage par QR code | ✅ fait, testé dans le navigateur (pas sur iPhone réel) |
-| Notifications web application fermée (serveur Cloudflare, Web Push) | ✅ code et tests faits ; à mettre en service (compte Cloudflare) |
+| Notifications web application fermée (serveur Cloudflare, Web Push) | ✅ en service : https://heures-de-priere-push.heures-de-priere.workers.dev (pas encore essayé sur iPhone réel) |
 
 ## Architecture
 
