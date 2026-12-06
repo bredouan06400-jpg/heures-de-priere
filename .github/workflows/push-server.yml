@@ -117,10 +117,26 @@ jobs:
           test -n "$ID"
           sed -i "s/__D1_DATABASE_ID__/$ID/" wrangler.toml
           wrangler d1 migrations apply "$DB_NAME" --remote
+      - name: Adresse workers.dev (réservée au premier passage)
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          API="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
+          field() { node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const r=JSON.parse(s);process.stdout.write(r.success&&r.result&&r.result.subdomain||"")}catch{}})'; }
+          SUB=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$API" | field)
+          if [ -z "$SUB" ]; then
+            for NAME in heures-de-priere "heures-de-priere-${CLOUDFLARE_ACCOUNT_ID:0:6}"; do
+              SUB=$(curl -s -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+                -H "Content-Type: application/json" --data "{\"subdomain\":\"$NAME\"}" "$API" | field)
+              [ -n "$SUB" ] && break
+            done
+          fi
+          test -n "$SUB" || { echo "::error::Impossible de réserver une adresse workers.dev : ouvrez Calcul → Workers et Pages une fois sur Cloudflare."; exit 1; }
+          echo "Adresse du compte : $SUB.workers.dev"
       - name: Déploiement du Worker
         if: steps.check.outputs.ready == 'true'
         id: deploy
         run: |
+          set -o pipefail
           wrangler deploy | tee deploy.log
           URL=$(grep -oE 'https://[a-zA-Z0-9.-]+\.workers\.dev' deploy.log | head -n1)
           echo "url=$URL" >> "$GITHUB_OUTPUT"
