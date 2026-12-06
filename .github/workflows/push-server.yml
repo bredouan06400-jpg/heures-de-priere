@@ -1,4 +1,9 @@
 # Serveur de notifications (Cloudflare Workers + base D1) : tests puis
+          # Accepte l'identifiant seul ou l'adresse complète du tableau de bord
+          # (https://dash.cloudflare.com/<identifiant>/home).
+          ID=$(printf '%s' "$CLOUDFLARE_ACCOUNT_RAW" | grep -oiE '[0-9a-f]{32}' | head -n1)
+          echo "CLOUDFLARE_ACCOUNT_ID=$ID" >> "$GITHUB_ENV"
+          CLOUDFLARE_ACCOUNT_ID="$ID"
 # déploiement. Nécessite deux secrets du dépôt, ajoutés par le propriétaire :
 #   CLOUDFLARE_API_TOKEN   jeton API Cloudflare (Workers + D1 en écriture)
 #   CLOUDFLARE_ACCOUNT_ID  identifiant du compte Cloudflare
@@ -41,13 +46,17 @@ jobs:
         working-directory: server/push-worker
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_ACCOUNT_RAW: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       DB_NAME: heures-de-priere-push
     steps:
       - uses: actions/checkout@v4
       - name: Secrets Cloudflare présents ?
         id: check
         run: |
+          # Accepte l'identifiant seul ou l'adresse complète du tableau de bord
+          # (https://dash.cloudflare.com/<identifiant>/home).
+          CLOUDFLARE_ACCOUNT_ID=$(printf '%s' "$CLOUDFLARE_ACCOUNT_RAW" | grep -oiE '[0-9a-f]{32}' | head -n1 || true)
+          echo "CLOUDFLARE_ACCOUNT_ID=$CLOUDFLARE_ACCOUNT_ID" >> "$GITHUB_ENV"
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "::warning::Secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID absents : déploiement ignoré (voir le README)."
             echo "ready=false" >> "$GITHUB_OUTPUT"
