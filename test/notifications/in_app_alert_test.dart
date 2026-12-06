@@ -15,7 +15,10 @@ class _FakePlayer implements AlertPlayer {
   int stops = 0;
 
   @override
-  Future<void> play(AlertSound sound) async => played.add(sound.id);
+  Future<bool> play(AlertSound sound) async {
+    played.add(sound.id);
+    return true;
+  }
   @override
   void stop() => stops++;
   @override

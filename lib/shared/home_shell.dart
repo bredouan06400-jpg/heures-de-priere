@@ -54,7 +54,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       // Ouverture par un toucher sur une notification « application fermée ».
       _openedFromNotification = gateway.openedFromNotification.listen(
         (_) => WidgetsBinding.instance.addPostFrameCallback(
-          (_) => _offerAdhan(gateway),
+          (_) => unawaited(_offerAdhan(gateway)),
         ),
       );
     }
@@ -106,11 +106,70 @@ class _HomeShellState extends ConsumerState<HomeShell> {
 
   /// Ouverture depuis une notification : on tente de lancer l'Adhan tout de
   /// suite (accepté si le navigateur garde l'autorisation de son, par exemple
-  /// application déjà ouverte et touchée). Sinon, le navigateur le refuse
-  /// sans toucher : le bandeau propose alors le bouton « Écouter l'Adhan ».
-  void _offerAdhan(InAppAlertGateway gateway) {
+  /// application déjà ouverte et touchée, ou sur ordinateur). Sinon (iPhone),
+  /// le navigateur exige un toucher : un écran entier invite à toucher
+  /// n'importe où, et ce toucher lance l'Adhan.
+  Future<void> _offerAdhan(InAppAlertGateway gateway) async {
     if (!mounted) return;
-    unawaited(gateway.playAdhan());
+    final started = await gateway.playAdhan();
+    if (!mounted) return;
+    if (!started) {
+      final l = context.l10n;
+      final scheme = Theme.of(context).colorScheme;
+      final tapped = await showGeneralDialog<bool>(
+        context: context,
+        barrierLabel: l.adhanPlay,
+        pageBuilder: (dialogContext, _, _) => GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          // Le son doit partir pendant le toucher lui-même : pas d'attente.
+          onTap: () {
+            unawaited(gateway.playAdhan());
+            Navigator.of(dialogContext).pop(true);
+          },
+          child: Material(
+            color: scheme.primary,
+            child: SafeArea(
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.mosque_outlined,
+                        size: 96,
+                        color: scheme.onPrimary,
+                      ),
+                      const SizedBox(height: 24),
+                      Text(
+                        l.adhanOffer,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(dialogContext).textTheme.headlineSmall
+                            ?.copyWith(color: scheme.onPrimary),
+                      ),
+                      const SizedBox(height: 32),
+                      Icon(
+                        Icons.touch_app,
+                        size: 64,
+                        color: scheme.onPrimary,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        l.adhanTapToPlay,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(dialogContext).textTheme.titleLarge
+                            ?.copyWith(color: scheme.onPrimary),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      if (tapped != true || !mounted) return;
+    }
     final l = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
     messenger

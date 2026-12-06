@@ -243,5 +243,6 @@
   "pushEnable": "تفعيل",
   "pushRetry": "إعادة المحاولة",
   "adhanOffer": "حان وقت الصلاة.",
-  "adhanPlay": "استمع إلى الأذان"
+  "adhanPlay": "استمع إلى الأذان",
+  "adhanTapToPlay": "المس الشاشة للاستماع إلى الأذان"
 }

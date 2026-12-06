@@ -1563,6 +1563,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Écouter l’Adhan'**
   String get adhanPlay;
+
+  /// No description provided for @adhanTapToPlay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez l’écran pour écouter l’Adhan'**
+  String get adhanTapToPlay;
 }
 
 class _AppLocalizationsDelegate

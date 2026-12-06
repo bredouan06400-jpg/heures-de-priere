@@ -243,5 +243,6 @@
   "pushEnable": "Enable",
   "pushRetry": "Retry",
   "adhanOffer": "It is time for prayer.",
-  "adhanPlay": "Play the Adhan"
+  "adhanPlay": "Play the Adhan",
+  "adhanTapToPlay": "Tap the screen to play the Adhan"
 }

@@ -4,7 +4,7 @@ import 'in_app_alert_gateway.dart';
 /// Version mobile : jamais utilisée (notifications natives).
 class BrowserAlertPlayer implements AlertPlayer {
   @override
-  Future<void> play(AlertSound sound) async {}
+  Future<bool> play(AlertSound sound) async => false;
   @override
   void stop() {}
   @override

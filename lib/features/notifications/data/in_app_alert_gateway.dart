@@ -8,8 +8,9 @@ import 'push_client.dart';
 
 /// Lecture des sons et notifications système, côté plateforme (navigateur).
 abstract class AlertPlayer {
-  /// Joue le son de l'alerte (rien pour le mode silencieux).
-  Future<void> play(AlertSound sound);
+  /// Joue le son de l'alerte (rien pour le mode silencieux). Renvoie false si
+  /// le navigateur refuse le son (aucun toucher depuis l'ouverture).
+  Future<bool> play(AlertSound sound);
 
   /// Arrête le son en cours.
   void stop();
@@ -112,7 +113,7 @@ class InAppAlertGateway implements NotificationGateway {
       push?.openedFromNotification ?? const Stream.empty();
 
   /// Joue l'Adhan (bouton « Écouter l'Adhan »).
-  Future<void> playAdhan() => _player.play(AlertSounds.adhan);
+  Future<bool> playAdhan() => _player.play(AlertSounds.adhan);
 
   /// Déclenche les alertes dont l'heure vient d'arriver (une seule fois).
   @visibleForTesting

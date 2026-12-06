@@ -842,4 +842,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adhanPlay => 'استمع إلى الأذان';
+
+  @override
+  String get adhanTapToPlay => 'المس الشاشة للاستماع إلى الأذان';
 }

@@ -18,6 +18,8 @@ class BrowserAlertPlayer implements AlertPlayer {
     unlock = ((web.Event _) {
       web.document.removeEventListener('touchend', unlock, true.toJS);
       web.document.removeEventListener('click', unlock, true.toJS);
+      // Ce même toucher vient peut-être de lancer l'Adhan : ne pas le couper.
+      if (!_audio.paused) return;
       _audio
         ..src = _beepUrl
         ..muted = true;
@@ -44,17 +46,19 @@ class BrowserAlertPlayer implements AlertPlayer {
   final web.HTMLAudioElement _audio = web.HTMLAudioElement();
 
   @override
-  Future<void> play(AlertSound sound) async {
-    if (sound.id == AlertSounds.silent.id) return;
+  Future<bool> play(AlertSound sound) async {
+    if (sound.id == AlertSounds.silent.id) return true;
     _audio
       ..muted = false
       ..src = sound.isAdhan ? _adhanUrl : _beepUrl
       ..currentTime = 0;
     try {
       await _audio.play().toDart;
+      return true;
     } on Object {
       // Son refusé (aucun toucher depuis l'ouverture) : l'alerte reste
       // affichée à l'écran.
+      return false;
     }
   }
 

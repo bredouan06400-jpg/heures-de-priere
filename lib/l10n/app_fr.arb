@@ -486,5 +486,6 @@
   "pushEnable": "Activer",
   "pushRetry": "Réessayer",
   "adhanOffer": "C’est l’heure de la prière.",
-  "adhanPlay": "Écouter l’Adhan"
+  "adhanPlay": "Écouter l’Adhan",
+  "adhanTapToPlay": "Touchez l’écran pour écouter l’Adhan"
 }

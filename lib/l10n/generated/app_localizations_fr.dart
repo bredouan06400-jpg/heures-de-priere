@@ -851,4 +851,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get adhanPlay => 'Écouter l’Adhan';
+
+  @override
+  String get adhanTapToPlay => 'Touchez l’écran pour écouter l’Adhan';
 }
