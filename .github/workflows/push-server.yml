@@ -1,9 +1,4 @@
 # Serveur de notifications (Cloudflare Workers + base D1) : tests puis
-          # Accepte l'identifiant seul ou l'adresse complète du tableau de bord
-          # (https://dash.cloudflare.com/<identifiant>/home).
-          ID=$(printf '%s' "$CLOUDFLARE_ACCOUNT_RAW" | grep -oiE '[0-9a-f]{32}' | head -n1)
-          echo "CLOUDFLARE_ACCOUNT_ID=$ID" >> "$GITHUB_ENV"
-          CLOUDFLARE_ACCOUNT_ID="$ID"
 # déploiement. Nécessite deux secrets du dépôt, ajoutés par le propriétaire :
 #   CLOUDFLARE_API_TOKEN   jeton API Cloudflare (Workers + D1 en écriture)
 #   CLOUDFLARE_ACCOUNT_ID  identifiant du compte Cloudflare
